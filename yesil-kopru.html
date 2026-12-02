@@ -454,6 +454,18 @@
   .search-card{padding:1.1rem 1.2rem;margin-bottom:1.4rem}
   .search-grid{display:grid;grid-template-columns:1fr 1.15fr 1fr 1.1fr auto;gap:.8rem;align-items:end}
   .search-grid .field{margin-bottom:0}
+  .filter-chips{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:-.4rem 0 1.3rem}
+  .fc-label{font-size:.74rem;color:var(--muted)}
+  .filter-chip{display:inline-flex;align-items:center;gap:.45rem;background:none;border:1px solid var(--rule);border-radius:999px;padding:.22rem .68rem;font-size:.78rem;font-weight:600;color:var(--ink)}
+  .filter-chip:hover{border-color:var(--copper);color:var(--copper-dark)}
+  .filter-chip .x{color:var(--copper);font-size:.95rem;line-height:1}
+  .fc-clear{background:none;border:none;padding:.2rem .1rem;font-size:.76rem;color:var(--muted);text-decoration:underline}
+  .fc-clear:hover{color:var(--copper)}
+  .qty-quick{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.55rem}
+  .deal-total{font-size:.8rem;color:var(--muted);margin:-.2rem 0 .9rem;min-height:1.1rem}
+  .deal-total b{font-family:'Space Mono',monospace;color:var(--ink)}
+  .listing-card.is-new{outline:2px solid var(--copper);outline-offset:2px;animation:flashNew 2.4s ease}
+  @keyframes flashNew{0%,55%{background:#fdf2e6}100%{background:var(--card)}}
 
   /* ---------- Orders ---------- */
   .orders{margin-top:2rem}
@@ -1584,11 +1596,11 @@ function renderProducer(){
           <div class="field-row">
             <div class="field">
               <label for="arz-qty">Miktar (kg)</label>
-              <input id="arz-qty" type="text" inputmode="numeric" maxlength="12" placeholder="örn. 1500">
+              <input id="arz-qty" type="text" inputmode="numeric" maxlength="12" placeholder="örn. 1500" oninput="updateArzTotal()">
             </div>
             <div class="field">
               <label for="arz-price">Fiyat (TL/kg)</label>
-              <input id="arz-price" type="text" inputmode="decimal" maxlength="12" placeholder="örn. 18,50">
+              <input id="arz-price" type="text" inputmode="decimal" maxlength="12" placeholder="örn. 18,50" oninput="updateArzTotal()">
             </div>
           </div>
           <div class="field-row">
@@ -1602,6 +1614,7 @@ function renderProducer(){
               <input id="arz-date" type="date" value="${localISO()}" min="${localISO(-365)}" max="${localISO()}">
             </div>
           </div>
+          <div class="deal-total" id="arz-total" aria-live="polite"></div>
           <div id="arz-error"></div>
           <button class="btn btn-primary btn-block" type="submit">Arzı Yayınla</button>
         </form>
@@ -1643,7 +1656,7 @@ function arzCard(a){
     ? `<img src="${a.photo}" alt="${esc(a.productName)} fotoğrafı">`
     : `<div class="ph-fallback" style="position:absolute;inset:0;display:grid;place-items:center"><span>${a.productName.slice(0,2).toLocaleUpperCase('tr-TR')}</span></div>`;
   return `
-  <div class="card listing-card">
+  <div class="card listing-card${state.highlightArzId===a.id?' is-new':''}" data-arz-id="${a.id}">
     <div class="listing-photo">${photo}<span class="photo-tag">${esc(a.province)}</span></div>
     <div class="listing-top">
       <div class="listing-name"><span class="em">${a.productName.slice(0,2).toLocaleUpperCase('tr-TR')}</span>${esc(a.productName)}</div>
@@ -1700,11 +1713,11 @@ function renderBuyer(){
         </div>
         <div class="field">
           <label for="sr-product">Ürün</label>
-          <select id="sr-product">${productSelectOptions(f.q, { includeAll:true, categoryFilter:f.category })}</select>
+          <select id="sr-product" onchange="handleSearchProductChange(this.value)">${productSelectOptions(f.q, { includeAll:true, categoryFilter:f.category })}</select>
         </div>
         <div class="field">
           <label for="sr-province">Konum (İl)</label>
-          <select id="sr-province">
+          <select id="sr-province" onchange="handleSearchProvinceChange(this.value)">
             <option ${f.province==='Tümü'?'selected':''}>Tümü</option>
             ${PROVINCES.map(p=>`<option ${p.name===f.province?'selected':''}>${p.name}</option>`).join('')}
           </select>
@@ -1714,9 +1727,10 @@ function renderBuyer(){
           <input id="sr-text" type="search" placeholder="örn. domates, Ahmet" value="${esc(f.text || '')}" maxlength="60"
                  oninput="liveSearchInput(this.value)" aria-describedby="sr-count">
         </div>
-        <button class="btn btn-primary" type="submit">Ara</button>
+        ${hasActiveFilters(f) ? `<button class="btn btn-ghost" type="button" onclick="clearFilters()">Filtreleri temizle</button>` : ''}
       </div>
     </form>
+    ${activeFilterChipsHtml()}
 
     <div class="section-title">
       <h2>Sonuçlar</h2>
@@ -2425,7 +2439,13 @@ function renderMatchModal(){
         <div class="field match-qty-field">
           <label for="match-qty">Alım miktarı (kg)</label>
           <input id="match-qty" type="text" inputmode="numeric" maxlength="9" value="${qtyKg}"
-            oninput="updateMatchQty(this.value)" onblur="normalizeMatchQty()">
+            oninput="updateMatchQty(this.value)" onblur="normalizeMatchQty()"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();var b=$('#match-confirm');if(b&&!b.disabled)b.click();}">
+          <div class="qty-quick">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="setMatchQtyFraction(.25)">Çeyrek</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="setMatchQtyFraction(.5)">Yarısı</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="setMatchQtyFraction(1)">Tümü · ${fmtKg(a.qtyKg)}</button>
+          </div>
           <div id="match-hint">${dealPartialHintHtml(a, qtyKg)}</div>
         </div>
         <div class="parties">
@@ -2865,15 +2885,20 @@ function handleAddArz(e){
   if(harvestDate > localISO()) return fail('Hasat tarihi gelecekte olamaz.');
   if(harvestDate < localISO(-365)) return fail('Hasat tarihi en fazla 1 yıl önce olabilir.');
 
+  const newId = 'a'+Date.now().toString(36);
   state.arzlar.push({
-    id:'a'+Date.now().toString(36), productName, qtyKg, priceKg,
+    id:newId, productName, qtyKg, priceKg,
     province, harvestDate, ownerId:u.id, ownerName:u.name,
     photo: state.newArzPhoto,
   });
   state.newArzPhoto = null;
+  state.highlightArzId = newId;
   persist();
   render();
-  showToast(`"${productName}" arzı yayınlandı.`);
+  showToast(`"${productName}" yayında — ${fmtKg(qtyKg)} × ${fmtTL2(priceKg)}/kg.`);
+  const newCard = document.querySelector(`[data-arz-id="${newId}"]`);
+  if(newCard) newCard.scrollIntoView({behavior:'smooth', block:'center'});
+  setTimeout(()=>{ state.highlightArzId = null; }, 2600);
   return false;
 }
 
@@ -2953,6 +2978,65 @@ function clearFilters(){
   state.filter = { q:'', text:'', province:'Tümü', category:'Tümü', sort: state.filter.sort || 'distance' };
   renderKeepFocus();
   showToast('Filtreler temizlendi; tüm arzlar listeleniyor.');
+}
+
+/* Alıcı: seçim değişir değişmez uygulanır — "Ara" düğmesine basmak gerekmez */
+function handleSearchProductChange(val){
+  state.filter = { ...state.filter, q: val==='Tümü' ? '' : val };
+  renderKeepFocus();
+}
+function handleSearchProvinceChange(val){
+  state.filter = { ...state.filter, province: val };
+  renderKeepFocus();
+}
+function hasActiveFilters(f){
+  return !!(f.text || f.q || (f.province && f.province!=='Tümü') || (f.category && f.category!=='Tümü'));
+}
+
+/* Etkin filtreler tek satırda; her biri tek tıkla kaldırılabilir */
+function activeFilterChipsHtml(){
+  const f = state.filter, chips = [];
+  if(f.text) chips.push(['text', `"${f.text}"`]);
+  if(f.category && f.category!=='Tümü') chips.push(['category', f.category]);
+  if(f.q) chips.push(['q', f.q]);
+  if(f.province && f.province!=='Tümü') chips.push(['province', f.province]);
+  if(!chips.length) return '';
+  return `<div class="filter-chips">
+    <span class="fc-label">Etkin filtre:</span>
+    ${chips.map(([k,label])=>`<button type="button" class="filter-chip" onclick="removeFilter('${k}')" aria-label="${esc(label)} filtresini kaldır">${esc(label)}<span class="x" aria-hidden="true">×</span></button>`).join('')}
+    <button type="button" class="fc-clear" onclick="clearFilters()">tümünü temizle</button>
+  </div>`;
+}
+function removeFilter(key){
+  const f = { ...state.filter };
+  if(key==='text') f.text = '';
+  else if(key==='category'){ f.category = 'Tümü'; f.q = ''; }
+  else if(key==='q') f.q = '';
+  else if(key==='province') f.province = 'Tümü';
+  state.filter = f;
+  renderKeepFocus();
+}
+
+/* Eşleştirme: miktarı yazarak değil tek tıkla da ayarlayabilme */
+function setMatchQtyFraction(frac){
+  const a = state.arzlar.find(x=>x.id===state.matchingArzId);
+  if(!a) return;
+  const qty = frac>=1 ? a.qtyKg : Math.max(1, Math.round(a.qtyKg*frac/10)*10);
+  const el = $('#match-qty');
+  if(el) el.value = qty;
+  updateMatchQty(String(qty));
+  announce(`Miktar ${fmtKg(qty)} olarak ayarlandı.`);
+}
+
+/* Üretici formu: kg × TL/kg = tahmini toplam (fiyatı yanlış girmeyi önler) */
+function updateArzTotal(){
+  const box = $('#arz-total');
+  if(!box) return;
+  const q = parseTrNum($('#arz-qty').value);
+  const p = parseTrNum($('#arz-price').value);
+  box.innerHTML = (q>0 && p>0)
+    ? `Tahmini toplam: <b>${fmtTL(q*p)}</b> — ${fmtKg(q)} × ${fmtTL2(p)}/kg`
+    : '';
 }
 
 function handleSortChange(sort){

@@ -14,6 +14,8 @@
 
 ## Son Güncellemeler (Ekim 2026)
 
+- **Hızlı filtreleme ve miktar seçimi** — alıcı panelinde kategori/ürün/il seçimleri anında uygulanır; etkin filtreler tek tıkla kaldırılabilen etiketler olarak görünür. Eşleştirmede miktar **Çeyrek / Yarısı / Tümü** düğmeleriyle seçilir ve Enter onaylar. Üretici formu kg × TL toplamını canlı hesaplar; yayınlanan ilan listede vurgulanır ve sayfa oraya kaydırılır.
+
 - **Güçlü şifre zorunluluğu** — kayıtta şifre altına madde madde şartlar (8 karakter, büyük/küçük harf, rakam, özel karakter): karşılanana kadar kırmızı, karşılanınca yeşil + ✓, tik atıldıktan 1 sn sonra kaybolur; şartlar sağlanmadan hesap açılmaz.
 - **Sipariş onayı ve iptali** — eşleşen siparişler "Sipariş Onayı" bölümünde alıcının onayını bekler; onaylanmadan üretici yüklemeye başlayamaz. Yola çıkmadan önce iki taraf da onaylı iptal edebilir, iptaller ayrı sekmede "İptal Edildi" rozetiyle listelenir.
 - **Profil düzenleme** — Profilim'den ad/telefon/il düzenleme; alan bazlı doğrulama, e-posta sabit (giriş adresi). Kaydedilen ad ilan ve sipariş kartlarına da yansır. Demo hesaplar düzenlenemez.
