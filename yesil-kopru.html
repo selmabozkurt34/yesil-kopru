@@ -1514,7 +1514,7 @@ function renderRegisterForm(){
         <label for="rg-phone">Telefon</label>
         <div class="phone-field">
           <span class="phone-cc" aria-hidden="true">+90</span>
-          <input id="rg-phone" type="tel" inputmode="numeric" maxlength="12"
+          <input id="rg-phone" type="tel" inputmode="numeric" maxlength="13"
                  placeholder="5XX XXX XX XX" autocomplete="tel-national"
                  aria-label="Telefon numarası, ülke kodu +90"
                  oninput="formatPhoneInput(this)">
@@ -2170,7 +2170,7 @@ function profileEditForm(u){
       <label for="pf-phone">Telefon</label>
       <div class="phone-field">
         <span class="phone-cc" aria-hidden="true">+90</span>
-        <input id="pf-phone" type="tel" inputmode="numeric" maxlength="12" value="${esc(phoneLocal)}"
+        <input id="pf-phone" type="tel" inputmode="numeric" maxlength="13" value="${esc(phoneLocal)}"
                placeholder="5XX XXX XX XX" autocomplete="tel-national"
                aria-label="Telefon numarası, ülke kodu +90" oninput="formatPhoneInput(this)">
       </div>
@@ -2624,6 +2624,7 @@ function formatPhoneInput(el){
   // Yalnızca rakam; +90 zaten yazıldığından baştaki 0 düşülür, en fazla 10 hane,
   // 3-3-2-2 biçiminde boşlukla yazılır
   let d = el.value.replace(/\D/g,'');
+  if(d.length>10 && d.startsWith('90')) d = d.slice(2);  // "+90 ..." yapıştırıldıysa ülke kodunu at
   if(d[0]==='0') d = d.slice(1);
   d = d.slice(0,10);
   el.value = [d.slice(0,3), d.slice(3,6), d.slice(6,8), d.slice(8,10)].filter(Boolean).join(' ');
