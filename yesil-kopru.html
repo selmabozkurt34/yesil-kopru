@@ -2198,18 +2198,105 @@ function profileEditForm(u){
 }
 function startProfileEdit(){
   if(isDemoSession(state.user)) return blockDemoTransaction('profil düzenleme');
+  askProfilePassword();
+}
+function beginProfileEdit(){
   clearFieldErrors();
   state.profileEditing = true;
   render();
   const el = $('#pf-name'); if(el) el.focus();
 }
-function cancelProfileEdit(){
-  clearFieldErrors();
+/* Düzenlemeye girmeden önce mevcut şifre sorulur (demo hesaplar zaten düzenleyemez) */
+function askProfilePassword(){
+  if(!state.user) return;
+  _modalReturnFocus = document.activeElement;
+  $('#modal-root').innerHTML = `
+  <div class="overlay" onclick="if(event.target===this)closeConfirm()">
+    <div class="modal confirm-modal" role="dialog" aria-modal="true" aria-labelledby="pg-title">
+      <div class="modal-head">
+        <div><h3 id="pg-title">Hesap bilgilerini düzenle</h3></div>
+        <button class="x-btn" onclick="closeConfirm()" aria-label="Kapat">×</button>
+      </div>
+      <form onsubmit="return confirmProfilePassword(event)" novalidate>
+        <div class="modal-body">
+          <p class="cf-msg">Bilgileri değiştirebilmek için mevcut şifrenizi girin.</p>
+          <div class="field" style="margin:.9rem 0 0">
+            <label for="pg-pass">Şifre</label>
+            <div class="pw-wrap">
+              <input id="pg-pass" type="password" autocomplete="current-password" maxlength="64"
+                     oninput="pgError('')">
+              <button type="button" class="pw-toggle" onclick="togglePw('pg-pass',this)" aria-pressed="false" aria-label="Şifreyi göster">Göster</button>
+            </div>
+            <div class="err" id="pg-err" role="alert" hidden></div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" type="button" onclick="closeConfirm()">Vazgeç</button>
+          <button class="btn btn-primary" type="submit">Devam</button>
+        </div>
+      </form>
+    </div>
+  </div>`;
+  focusModal();
+  const el = $('#pg-pass'); if(el) el.focus();
+}
+function pgError(msg){
+  const box = $('#pg-err'), inp = $('#pg-pass');
+  if(box){ box.textContent = msg; box.hidden = !msg; }
+  if(!inp) return;
+  if(msg){ inp.setAttribute('aria-invalid','true'); inp.setAttribute('aria-describedby','pg-err'); }
+  else { inp.removeAttribute('aria-invalid'); inp.removeAttribute('aria-describedby'); }
+}
+function confirmProfilePassword(e){
+  if(e && e.preventDefault) e.preventDefault();
+  const u = state.user, inp = $('#pg-pass');
+  if(!u || !inp) return false;
+  if(!inp.value){ pgError('Şifrenizi girin.'); inp.focus(); return false; }
+  if(inp.value !== u.password){ pgError('Şifre hatalı. Tekrar deneyin.'); inp.select(); return false; }
+  closeConfirm();
+  beginProfileEdit();
+  return false;
+}
+function cancelProfileEdit(){ guardProfileExit(exitProfileEdit); }
+
+/* Kaydedilmemiş profil değişikliği var mı? (form alanları ile kayıtlı değerler karşılaştırılır) */
+function profileDraftDirty(){
+  if(!state.profileEditing || !state.user) return false;
+  const nameEl = $('#pf-name'), phoneEl = $('#pf-phone'), provEl = $('#pf-province');
+  if(!nameEl || !phoneEl || !provEl) return false;
+  const u = state.user;
+  const origPhone = String(u.phone||'').replace(/\D/g,'').replace(/^90/,'');
+  return nameEl.value.trim() !== String(u.name||'').trim()
+      || phoneEl.value.replace(/\D/g,'') !== origPhone
+      || provEl.value !== u.province;
+}
+let _profileExitNext = null;
+/* Düzenlemeden çıkış: değişiklik varsa "kaydet?" diye sorar, sonra istenen yere gider */
+function guardProfileExit(next){
+  if(!profileDraftDirty()){ next(); return true; }
+  _profileExitNext = next;
+  openConfirm({
+    title:'Değişiklikleri kaydet?',
+    message:'Kaydedilmemiş değişiklikleriniz var. Kaydetmeden çıkarsanız girdiğiniz bilgiler kaybolur.',
+    confirmLabel:'Kaydet',
+    onConfirm:()=>{
+      const pending = _profileExitNext;
+      saveProfile();
+      if(!state.profileEditing && pending){ _profileExitNext = null; pending(); }
+    },
+    secondary:{ label:'Kaydetmeden çık', onClick:exitProfileEdit },
+  });
+  return false;
+}
+function exitProfileEdit(){
+  const next = _profileExitNext; _profileExitNext = null;
   state.profileEditing = false;
+  clearFieldErrors();
   render();
+  if(next) next();
 }
 function saveProfile(e){
-  e.preventDefault();
+  if(e && e.preventDefault) e.preventDefault();
   clearFieldErrors();
   const u = state.user;
   if(!u) return false;
@@ -2236,10 +2323,11 @@ function saveProfile(e){
 }
 
 /* --------------------------- Onay Penceresi -------------------------- */
-let _confirmFn = null;
-function openConfirm({ title, message, confirmLabel, danger, onConfirm }){
+let _confirmFn = null, _confirmSecondary = null;
+function openConfirm({ title, message, confirmLabel, danger, onConfirm, secondary }){
   _modalReturnFocus = document.activeElement;
   _confirmFn = onConfirm;
+  _confirmSecondary = secondary ? secondary.onClick : null;
   $('#modal-root').innerHTML = `
   <div class="overlay" onclick="if(event.target===this)closeConfirm()">
     <div class="modal confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="cf-title">
@@ -2250,6 +2338,7 @@ function openConfirm({ title, message, confirmLabel, danger, onConfirm }){
       <div class="modal-body"><p class="cf-msg">${esc(message)}</p></div>
       <div class="modal-foot">
         <button class="btn btn-ghost" onclick="closeConfirm()">Vazgeç</button>
+        ${secondary ? `<button class="btn btn-ghost" onclick="confirmSecondary()">${esc(secondary.label)}</button>` : ''}
         <button class="btn ${danger ? 'btn-danger' : 'btn-primary'}" onclick="confirmYes()">${esc(confirmLabel)}</button>
       </div>
     </div>
@@ -2257,7 +2346,8 @@ function openConfirm({ title, message, confirmLabel, danger, onConfirm }){
   focusModal();
 }
 function confirmYes(){ const fn = _confirmFn; closeConfirm(); if(fn) fn(); }
-function closeConfirm(){ _confirmFn = null; $('#modal-root').innerHTML = ''; restoreModalFocus(); }
+function confirmSecondary(){ const fn = _confirmSecondary; closeConfirm(); if(fn) fn(); }
+function closeConfirm(){ _confirmFn = null; _confirmSecondary = null; $('#modal-root').innerHTML = ''; restoreModalFocus(); }
 
 /* --------------------------- Erişim kapısı ---------------------------- */
 function renderGate(blockedLabel, reason){
@@ -2589,6 +2679,7 @@ function closeSuccess(goTrack){
 
 /* ------------------------------ Aksiyonlar ---------------------------- */
 function setView(v){
+  if(v !== state.view && state.profileEditing && profileDraftDirty()){ guardProfileExit(()=>setView(v)); return; }
   const GUARDED = { producer:true, buyer:true, logistics:true, orders:true, profile:true };
   if(GUARDED[v] && !state.user){
     state.view='auth'; state.authTab='login';
@@ -2830,6 +2921,7 @@ function logout(){
 
 /* Profilden çıkış: “emin misin” onayıyla */
 function askLogout(){
+  if(state.profileEditing && profileDraftDirty()){ guardProfileExit(()=>askLogout()); return; }
   openConfirm({
     title:'Oturumu kapatmak istediğinize emin misiniz?',
     message:'Oturumunuz kapatılacak; verileriniz tarayıcınızda saklanmaya devam eder, dilediğinizde tekrar giriş yapabilirsiniz.',
