@@ -74,6 +74,31 @@
   .btn-lg{padding:.85rem 1.6rem;font-size:1rem;border-radius:12px}
   .btn-sm{padding:.4rem .75rem;font-size:.82rem;border-radius:8px}
   .btn-block{width:100%}
+  /* Öne çıkan işlem düğmeleri: yeşilin tonları yavaşça akar, üzerinden hafif bir parıltı geçer */
+  .btn-primary.btn-glow{
+    position:relative;overflow:hidden;
+    background-color:var(--green-700);
+    background-image:linear-gradient(100deg,#2f6b3a 0%,#357441 28%,#418a4d 50%,#357441 72%,#2f6b3a 100%);
+    background-size:240% 100%;background-position:0% 50%;
+    animation:glowSweep 8s ease-in-out infinite;
+  }
+  @keyframes glowSweep{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  .btn-primary.btn-glow::after{
+    content:'';position:absolute;top:0;bottom:0;left:0;width:38%;pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);
+    transform:translateX(-180%) skewX(-18deg);
+    animation:glowSheen 7s ease-in-out infinite;
+  }
+  @keyframes glowSheen{
+    0%,58%{transform:translateX(-180%) skewX(-18deg)}
+    90%,100%{transform:translateX(330%) skewX(-18deg)}
+  }
+  .btn-primary.btn-glow:hover:not(:disabled){
+    background-color:var(--green-900);
+    background-image:linear-gradient(100deg,#285c31 0%,#2f6b3a 28%,#3a7d44 50%,#2f6b3a 72%,#285c31 100%);
+  }
+  .btn-primary.btn-glow:disabled{animation:none;background-image:none;background-color:var(--green-700)}
+  .btn-primary.btn-glow:disabled::after{display:none}
 
   .brand-logo{
     width:42px;height:42px;border-radius:10px;background:#fff;object-fit:cover;
@@ -1620,7 +1645,7 @@ function renderProducer(){
           </div>
           <div class="deal-total" id="arz-total" aria-live="polite"></div>
           <div id="arz-error"></div>
-          <button class="btn btn-primary btn-block" type="submit">Arzı Yayınla</button>
+          <button class="btn btn-primary btn-glow btn-block" type="submit">Arzı Yayınla</button>
         </form>
       </div>
 
@@ -1903,7 +1928,7 @@ function orderTrackCard(o){
       <span class="who">${isProducer
         ? `Bu siparişi alıcı (${esc(o.buyerName)}) onaylar; onayladığında yüklemeye başlayabilirsiniz.`
         : 'Siparişi kontrol edin; onayladığınızda üretici yüklemeye başlayabilir.'}</span>
-      ${!isProducer ? `<button class="btn btn-primary btn-sm" onclick="confirmOrder('${o.no}')">Siparişi Onayla</button>` : ''}
+      ${!isProducer ? `<button class="btn btn-primary btn-glow btn-sm" onclick="confirmOrder('${o.no}')">Siparişi Onayla</button>` : ''}
       <button class="btn btn-ghost btn-sm" onclick="askCancelOrder('${o.no}')">İptal Et</button>
     </div>` : cancelled ? `
     <div class="track-actions">
@@ -2577,7 +2602,7 @@ function renderMatchModal(){
       </div>
       <div class="modal-foot">
         <button class="btn btn-ghost" onclick="closeMatch()">Vazgeç</button>
-        <button id="match-confirm" class="btn btn-primary btn-lg" ${quote?'':'disabled'} onclick="confirmDeal()">Alım-Satımı Onayla</button>
+        <button id="match-confirm" class="btn btn-primary btn-glow btn-lg" ${quote?'':'disabled'} onclick="confirmDeal()">Alım-Satımı Onayla</button>
       </div>
     </div>
   </div>`;
