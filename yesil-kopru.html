@@ -676,6 +676,40 @@
   .s-row .v{font-family:'Space Mono',monospace;font-weight:700;text-align:right}
   .s-row .v.green{color:var(--green-700)}
 
+  /* ---------- Değerlendirmeler ---------- */
+  .review-box{
+    margin:0 1.1rem 1rem;padding:.85rem 1rem;border:1px solid var(--line);
+    border-radius:10px;background:#fbf8ef;display:grid;gap:.5rem;
+  }
+  .review-head{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+  .review-stars{font-family:'Space Mono',monospace;color:#c98a2e;letter-spacing:.08em;font-size:.95rem}
+  .review-stars.empty{color:#cfc7ad}
+  .review-by{font-size:.76rem;color:var(--muted)}
+  .review-text{font-size:.86rem;line-height:1.55;color:var(--ink)}
+  .review-reply{border-left:2px solid var(--green-600);padding:.1rem 0 .1rem .7rem;display:grid;gap:.15rem}
+  .review-reply .k{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .review-reply p{font-size:.82rem;color:var(--ink)}
+  .review-act{display:flex;justify-content:flex-end}
+  .review-list{display:grid;gap:.8rem;padding:.9rem 1rem 1rem}
+  .review-item{display:grid;gap:.4rem;border-bottom:1px solid var(--line);padding-bottom:.8rem;justify-items:start}
+  .review-item:last-child{border-bottom:none;padding-bottom:0}
+  .review-quote{background:#fbf8ef;border:1px solid var(--line);border-radius:10px;padding:.7rem .85rem;font-size:.86rem;color:var(--ink);line-height:1.5}
+  .rating-line{font-size:.78rem;color:var(--muted)}
+  .rating-line b{color:var(--green-900);font-family:'Space Mono',monospace}
+  .rating-line .star{color:#c98a2e}
+  .rate-row{display:flex;gap:.2rem}
+  .rate-btn{
+    background:none;border:none;font-size:1.7rem;line-height:1;color:#d5cdb4;padding:.1rem .15rem;
+    border-radius:6px;transition:color .15s,transform .15s;
+  }
+  .rate-btn:hover{transform:translateY(-1px)}
+  .rate-btn.on{color:#c98a2e}
+  .field textarea{
+    width:100%;padding:.6rem .75rem;border:1.5px solid var(--line);border-radius:10px;
+    background:#fff;font-size:.92rem;color:var(--ink);font-family:inherit;resize:vertical;
+  }
+  .field textarea:focus{outline:none;border-color:var(--green-600)}
+
   /* ---------- Erişilebilirlik ---------- */
   *:focus-visible{outline:2.5px solid var(--green-700);outline-offset:2px}
   .modal:focus,.success-card:focus{outline:none}
@@ -859,6 +893,8 @@ function seedData(){
     { id:'u4', name:'Ayşe Şahin',   role:'producer', email:'ayse@greenbridge.tr',   password:'123456', phone:'0535 222 11 44', province:'Konya' },
     { id:'u5', name:'Kemal Öz',     role:'producer', email:'kemal@greenbridge.tr',  password:'123456', phone:'0536 303 40 50', province:'Adana' },
     { id:'u6', name:'Fatma Aydın',  role:'producer', email:'fatma@greenbridge.tr',  password:'123456', phone:'0537 909 80 70', province:'Nevşehir' },
+    { id:'u7', name:'Murat Şen',    role:'buyer',    email:'murat@greenbridge.tr',  password:'123456', phone:'0538 121 31 41', province:'Bursa' },
+    { id:'u8', name:'Ebru Yalçın',  role:'buyer',    email:'ebru@greenbridge.tr',   password:'123456', phone:'0539 515 25 35', province:'Ankara' },
   ];
 
   const d = n => { const t=new Date(); t.setDate(t.getDate()-n); return t.toISOString().slice(0,10); };
@@ -914,7 +950,30 @@ function seedData(){
     },
   ];
 
-  return { users, arzlar, carriers, orders };
+  // Teslim edilmiş geçmiş işlemlerden gelen değerlendirmeler (üretici güven puanı)
+  const reviews = [
+    { id:'r1', orderNo:'YK-2025-0142', producerId:'u1', buyerId:'u2', buyerName:'Zeynep Kaya', rating:5,
+      text:'Domatesler sabah toplanmış, kasada tek çürük yok. Fiyat halin neredeyse yarısı.', createdAt:d(9),
+      reply:{ text:'Teşekkürler Zeynep Hanım; bir sonraki partide de aynı özenle hazırlıyoruz.', createdAt:d(8) } },
+    { id:'r2', orderNo:'YK-2025-0131', producerId:'u1', buyerId:'u7', buyerName:'Murat Şen', rating:4,
+      text:'Biber kalitesi iyiydi, kasa teslimi yarım saat gecikti. Yine de alışverişe değer.', createdAt:d(16), reply:null },
+    { id:'r3', orderNo:'YK-2025-0118', producerId:'u1', buyerId:'u8', buyerName:'Ebru Yalçın', rating:5,
+      text:'Üretici telefonda tek tek anlattı, ürün fotoğraftakinin aynısı geldi.', createdAt:d(27), reply:null },
+    { id:'r4', orderNo:'YK-2025-0137', producerId:'u3', buyerId:'u2', buyerName:'Zeynep Kaya', rating:4,
+      text:'Elmalar iri ve sert; paketleme sağlamdı. Nakliye biraz pahalı geldi.', createdAt:d(12),
+      reply:{ text:'Geri bildirim için sağ olun, İstanbul hattında daha uygun araç bulunca haber vereceğim.', createdAt:d(11) } },
+    { id:'r5', orderNo:'YK-2025-0126', producerId:'u3', buyerId:'u8', buyerName:'Ebru Yalçın', rating:5,
+      text:'Üzümler dalından yeni koparılmış gibiydi. Tekrar alacağım.', createdAt:d(21), reply:null },
+    { id:'r6', orderNo:'YK-2025-0145', producerId:'u4', buyerId:'u7', buyerName:'Murat Şen', rating:5,
+      text:'Buğday analiz değerleri beklediğim gibi çıktı, tartıda da eksik yok.', createdAt:d(6), reply:null },
+    { id:'r7', orderNo:'YK-2025-0122', producerId:'u5', buyerId:'u8', buyerName:'Ebru Yalçın', rating:4,
+      text:'Portakallar sulu; birkaç kasa ezilmişti, üretici fiyattan düştü.', createdAt:d(19),
+      reply:{ text:'Ezilen kasaları bir sonraki sevkiyatta tamamladık, tekrar görüşmek üzere.', createdAt:d(18) } },
+    { id:'r8', orderNo:'YK-2025-0114', producerId:'u6', buyerId:'u7', buyerName:'Murat Şen', rating:5,
+      text:'Patatesler temiz, toprağı silkelenmiş geldi. Depoda iki hafta dayandı.', createdAt:d(33), reply:null },
+  ];
+
+  return { users, arzlar, carriers, orders, reviews };
 }
 
 /* -------------------------- Kalıcılık (localStorage) ------------------ */
@@ -1598,6 +1657,8 @@ function renderProducer(){
   const u = state.user;
   const mine = state.arzlar.filter(a=>a.ownerId===u.id);
   const myOrders = state.orders.filter(o=>o.producerId===u.id);
+  const myReviews = reviewsForProducer(u.id);
+  const myRating = producerRating(u.id);
 
   return `
   <div class="container">
@@ -1669,6 +1730,27 @@ function renderProducer(){
               <span class="sum">${fmtTL(o.total)}</span>
             </div>`).join('')}
         </div>` : ''}
+
+        ${myReviews.length ? `
+        <div class="card orders">
+          <div class="section-title" style="padding:.9rem 1rem 0;margin-bottom:.3rem">
+            <h2>Değerlendirmeler</h2>
+            <span class="count">${myRating ? `★ ${fmtRating(myRating.avg)} · ${myRating.n} değerlendirme` : ''}</span>
+          </div>
+          <div class="review-list">
+            ${myReviews.slice().reverse().map(r=>`
+            <div class="review-item">
+              <div class="review-head">
+                <span class="review-stars" aria-label="${r.rating} / 5">${ratingStars(r.rating)}</span>
+                <span class="review-by">${esc(r.buyerName)} · ${fmtDate(r.createdAt)}</span>
+              </div>
+              ${r.text ? `<p class="review-text">${esc(r.text)}</p>` : ''}
+              ${r.reply
+                ? `<div class="review-reply"><span class="k">Yanıtınız</span><p>${esc(r.reply.text)}</p></div>`
+                : `<button class="btn btn-ghost btn-sm" onclick="openReviewReply('${r.id}')">Yanıtla</button>`}
+            </div>`).join('')}
+          </div>
+        </div>` : ''}
       </div>
     </div>
   </div>`;
@@ -1681,6 +1763,7 @@ function arzCard(a){
   const d = state.user ? distanceBetween(state.user.province, a.province) : null;
   const distChip = (state.view==='buyer' && d!=null)
     ? `<span class="chip copper">${d===0?'Aynı il':'≈ '+fmtNum(d)+' km'}</span>` : '';
+  const pr = producerRating(a.ownerId);
   const photo = a.photo
     ? `<img src="${a.photo}" alt="${esc(a.productName)} fotoğrafı">`
     : `<div class="ph-fallback" style="position:absolute;inset:0;display:grid;place-items:center"><span>${a.productName.slice(0,2).toLocaleUpperCase('tr-TR')}</span></div>`;
@@ -1703,6 +1786,7 @@ function arzCard(a){
         <span>Hasat: <span class="mono">${fmtDate(a.harvestDate)}</span></span>
         ${fresh.detail ? `<span>· ${esc(fresh.detail)}</span>` : ''}
       </div>
+      ${pr ? `<div class="rating-line"><span class="star" aria-hidden="true">★</span> <b>${fmtRating(pr.avg)}</b> · ${pr.n} değerlendirme</div>` : ''}
     </div>
     <div class="card-foot">
       ${isMine ? (
@@ -1923,6 +2007,7 @@ function orderTrackCard(o){
         <div class="save">Geleneksel zincire göre ≈ ${fmtTL(o.savings)} tasarruf</div>
       </div>
     </div>
+    ${reviewBlock(o, isProducer)}
     ${pending ? `
     <div class="track-actions">
       <span class="who">${isProducer
@@ -1957,6 +2042,201 @@ function openOrderTracking(no){
   }, 60);
 }
 
+/* ------------------------- Değerlendirmeler --------------------------- */
+/* Alıcı teslim aldığı sipariş için üreticiye puan ve yorum bırakır; üretici tek seferlik yanıt yazar. */
+function allReviews(){ return Array.isArray(state.reviews) ? state.reviews : []; }
+function reviewsForProducer(pid){ return allReviews().filter(r=>r.producerId===pid); }
+function reviewForOrder(no){ return allReviews().find(r=>r.orderNo===no); }
+function producerRating(pid){
+  const rs = reviewsForProducer(pid);
+  if(!rs.length) return null;
+  return { avg: rs.reduce((s,r)=>s+r.rating,0)/rs.length, n: rs.length };
+}
+const ratingStars = n => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5-n);
+const fmtRating = avg => new Intl.NumberFormat('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1}).format(avg);
+
+/* Sipariş kartının altındaki değerlendirme alanı: alıcıya form, üreticiye yanıt */
+function reviewBlock(o, isProducer){
+  if(o.status!=='delivered') return '';
+  const r = reviewForOrder(o.no);
+  if(isProducer){
+    if(!r) return '';
+    return `
+    <div class="review-box">
+      <div class="review-head">
+        <span class="review-stars" aria-label="${r.rating} / 5">${ratingStars(r.rating)}</span>
+        <span class="review-by">${esc(r.buyerName)} değerlendirdi · ${fmtDate(r.createdAt)}</span>
+      </div>
+      ${r.text ? `<p class="review-text">${esc(r.text)}</p>` : ''}
+      ${r.reply
+        ? `<div class="review-reply"><span class="k">Yanıtınız</span><p>${esc(r.reply.text)}</p></div>`
+        : `<div class="review-act"><button class="btn btn-ghost btn-sm" onclick="openReviewReply('${r.id}')">Yanıtla</button></div>`}
+    </div>`;
+  }
+  if(!r){
+    return `
+    <div class="review-box">
+      <div class="review-head">
+        <span class="review-stars empty" aria-hidden="true">☆☆☆☆☆</span>
+        <span class="review-by">Bu sipariş için üreticiyi değerlendirebilirsiniz.</span>
+      </div>
+      <div class="review-act"><button class="btn btn-primary btn-sm" onclick="openReviewForm('${o.no}')">Üreticiyi Değerlendir</button></div>
+    </div>`;
+  }
+  return `
+    <div class="review-box">
+      <div class="review-head">
+        <span class="review-stars" aria-label="${r.rating} / 5">${ratingStars(r.rating)}</span>
+        <span class="review-by">Değerlendirmeniz · ${fmtDate(r.createdAt)}</span>
+      </div>
+      ${r.text ? `<p class="review-text">${esc(r.text)}</p>` : ''}
+      ${r.reply ? `<div class="review-reply"><span class="k">${esc(o.producerName)} yanıtladı</span><p>${esc(r.reply.text)}</p></div>` : ''}
+    </div>`;
+}
+
+let _reviewOrderNo = null, _reviewRating = 0, _replyReviewId = null;
+function openReviewForm(no){
+  const o = state.orders.find(x=>x.no===no), u = state.user;
+  if(!o || !u) return;
+  if(isDemoSession(u)) return blockDemoTransaction('değerlendirme');
+  if(o.buyerId!==u.id){ showToast('Değerlendirmeyi yalnızca siparişin alıcısı yapabilir.'); return; }
+  if(o.status!=='delivered'){ showToast('Sipariş teslim edildikten sonra değerlendirebilirsiniz.'); return; }
+  if(reviewForOrder(o.no)){ showToast('Bu sipariş için zaten değerlendirme yaptınız.'); return; }
+  _modalReturnFocus = document.activeElement;
+  _reviewOrderNo = no; _reviewRating = 0;
+  $('#modal-root').innerHTML = `
+  <div class="overlay" onclick="if(event.target===this)closeReviewModal()">
+    <div class="modal confirm-modal" role="dialog" aria-modal="true" aria-labelledby="rv-title">
+      <div class="modal-head">
+        <div>
+          <h3 id="rv-title">Üreticiyi değerlendir</h3>
+          <div class="sub">${esc(o.no)} · ${esc(o.productName)} · ${esc(o.producerName)}</div>
+        </div>
+        <button class="x-btn" onclick="closeReviewModal()" aria-label="Kapat">×</button>
+      </div>
+      <form onsubmit="return submitReview(event)" novalidate>
+        <div class="modal-body">
+          <div class="field">
+            <label>Puanınız</label>
+            <div class="rate-row" id="rv-stars" role="radiogroup" aria-label="Üreticiye verdiğiniz puan">
+              ${[1,2,3,4,5].map(n=>`<button type="button" class="rate-btn" data-v="${n}" role="radio" aria-checked="false" aria-label="${n} yıldız" onclick="setReviewRating(${n})">★</button>`).join('')}
+            </div>
+            <div class="err" id="rv-err" role="alert" hidden></div>
+          </div>
+          <div class="field">
+            <div class="field-top">
+              <label for="rv-text">Yorumunuz (isteğe bağlı)</label>
+              <span class="char-count" id="rv-text-cc" aria-hidden="true">0 / 400</span>
+            </div>
+            <textarea id="rv-text" rows="4" maxlength="400" placeholder="Ürünün kalitesi, paketleme, iletişim…" oninput="charCount('rv-text')"></textarea>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" type="button" onclick="closeReviewModal()">Vazgeç</button>
+          <button class="btn btn-primary" type="submit">Değerlendirmeyi Gönder</button>
+        </div>
+      </form>
+    </div>
+  </div>`;
+  focusModal();
+}
+function setReviewRating(n){
+  _reviewRating = n;
+  const row = $('#rv-stars');
+  if(row){
+    [].forEach.call(row.querySelectorAll('.rate-btn'), b=>{
+      const v = Number(b.dataset.v);
+      b.classList.toggle('on', v<=n);
+      b.setAttribute('aria-checked', String(v===n));
+    });
+  }
+  const err = $('#rv-err');
+  if(err){ err.hidden = true; err.textContent = ''; }
+}
+function submitReview(e){
+  if(e && e.preventDefault) e.preventDefault();
+  const o = state.orders.find(x=>x.no===_reviewOrderNo), u = state.user;
+  if(!o || !u) return false;
+  if(isDemoSession(u)) return blockDemoTransaction('değerlendirme');
+  if(o.buyerId!==u.id || o.status!=='delivered'){ showToast('Bu siparişi değerlendirme yetkiniz yok.'); return false; }
+  if(reviewForOrder(o.no)){ showToast('Bu sipariş için zaten değerlendirme yaptınız.'); return false; }
+  if(_reviewRating<1){
+    const err = $('#rv-err');
+    if(err){ err.hidden = false; err.textContent = 'Göndermeden önce bir puan seçin.'; }
+    return false;
+  }
+  const text = String(($('#rv-text')||{}).value || '').trim();
+  if(!Array.isArray(state.reviews)) state.reviews = [];
+  state.reviews.push({
+    id:'r_'+Date.now().toString(36), orderNo:o.no,
+    producerId:o.producerId, buyerId:o.buyerId, buyerName:o.buyerName,
+    rating:_reviewRating, text:text.slice(0,400), createdAt:localISO(), reply:null,
+  });
+  persist();
+  closeReviewModal();
+  render();
+  showToast('Değerlendirmeniz kaydedildi — teşekkürler.');
+  return false;
+}
+function openReviewReply(id){
+  const r = allReviews().find(x=>x.id===id), u = state.user;
+  if(!r || !u) return;
+  if(isDemoSession(u)) return blockDemoTransaction('değerlendirme yanıtı');
+  if(r.producerId!==u.id){ showToast('Yanıtı yalnızca değerlendirilen üretici yazabilir.'); return; }
+  if(r.reply){ showToast('Bu değerlendirme zaten yanıtlandı.'); return; }
+  _modalReturnFocus = document.activeElement;
+  _replyReviewId = id;
+  $('#modal-root').innerHTML = `
+  <div class="overlay" onclick="if(event.target===this)closeReviewModal()">
+    <div class="modal confirm-modal" role="dialog" aria-modal="true" aria-labelledby="rp-title">
+      <div class="modal-head">
+        <div>
+          <h3 id="rp-title">Değerlendirmeyi yanıtla</h3>
+          <div class="sub">${esc(r.buyerName)} · ${ratingStars(r.rating)}</div>
+        </div>
+        <button class="x-btn" onclick="closeReviewModal()" aria-label="Kapat">×</button>
+      </div>
+      <form onsubmit="return submitReviewReply(event)" novalidate>
+        <div class="modal-body">
+          <div class="review-quote"><p>${esc(r.text || 'Yorum yazılmadı.')}</p></div>
+          <div class="field" style="margin-top:1rem">
+            <div class="field-top">
+              <label for="rp-text">Yanıtınız</label>
+              <span class="char-count" id="rp-text-cc" aria-hidden="true">0 / 300</span>
+            </div>
+            <textarea id="rp-text" rows="3" maxlength="300" placeholder="Teşekkür edin, teslimat ya da ürünle ilgili kısa bir not ekleyin…" oninput="charCount('rp-text')"></textarea>
+            <div class="err" id="rp-err" role="alert" hidden></div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" type="button" onclick="closeReviewModal()">Vazgeç</button>
+          <button class="btn btn-primary" type="submit">Yanıtı Gönder</button>
+        </div>
+      </form>
+    </div>
+  </div>`;
+  focusModal();
+}
+function submitReviewReply(e){
+  if(e && e.preventDefault) e.preventDefault();
+  const r = allReviews().find(x=>x.id===_replyReviewId), u = state.user;
+  if(!r || !u) return false;
+  if(r.producerId!==u.id){ showToast('Yanıtı yalnızca değerlendirilen üretici yazabilir.'); return false; }
+  const val = String(($('#rp-text')||{}).value || '').trim();
+  if(val.length<3){
+    const err = $('#rp-err');
+    if(err){ err.hidden = false; err.textContent = 'Yanıtınızı yazın (en az 3 karakter).'; }
+    return false;
+  }
+  r.reply = { text: val.slice(0,300), createdAt: localISO() };
+  persist();
+  closeReviewModal();
+  render();
+  showToast('Yanıtınız yayınlandı.');
+  return false;
+}
+function closeReviewModal(){ $('#modal-root').innerHTML=''; restoreModalFocus(); }
+
 function advanceOrder(no){
   const o = state.orders.find(x=>x.no===no);
   if(!o) return;
@@ -1972,7 +2252,7 @@ function advanceOrder(no){
   o.events.push({ key:action.next, at:today, note:action.note });
   persist();
   render();
-  showToast(o.status==='delivered' ? `${o.no} teslim edildi — sipariş tamamlandı!` : `${o.no}: ${ORDER_STAGE_LABEL[o.status]}`);
+  showToast(o.status==='delivered' ? `${o.no} teslim edildi — üreticiyi değerlendirebilirsiniz.` : `${o.no}: ${ORDER_STAGE_LABEL[o.status]}`);
 }
 
 /* Sipariş onayı: alıcı onaylayınca üretici yüklemeye başlayabilir */
