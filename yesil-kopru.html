@@ -3004,7 +3004,6 @@ function activeFilterChipsHtml(){
   return `<div class="filter-chips">
     <span class="fc-label">Etkin filtre:</span>
     ${chips.map(([k,label])=>`<button type="button" class="filter-chip" onclick="removeFilter('${k}')" aria-label="${esc(label)} filtresini kaldır">${esc(label)}<span class="x" aria-hidden="true">×</span></button>`).join('')}
-    <button type="button" class="fc-clear" onclick="clearFilters()">tümünü temizle</button>
   </div>`;
 }
 function removeFilter(key){
