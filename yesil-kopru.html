@@ -2769,14 +2769,16 @@ function pwRules(inputId){
     if(!li) return;
     const ok = r.test(v);
     if(!ok) allOk = false;
-    const t = _pwRuleTimers[inputId+r.key];
-    if(t){ clearTimeout(t); _pwRuleTimers[inputId+r.key] = null; }
     if(ok){
       if(!li.classList.contains('ok')){
+        // Yalnızca madde ilk kez sağlandığında zamanlayıcı kurulur; sonraki tuşlar
+        // bu zamanlayıcıyı iptal etmez, yoksa madde hiç gizlenmiyordu.
         li.classList.add('ok');                                   // yeşile dön + tik
         _pwRuleTimers[inputId+r.key] = setTimeout(()=>li.classList.add('gone'), 1000);
       }
     } else {
+      const t = _pwRuleTimers[inputId+r.key];
+      if(t){ clearTimeout(t); _pwRuleTimers[inputId+r.key] = null; }
       li.classList.remove('ok','gone');                           // karşılanmadı → anında kırmızı
     }
   });
