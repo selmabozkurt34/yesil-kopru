@@ -710,6 +710,80 @@
   }
   .field textarea:focus{outline:none;border-color:var(--green-600)}
 
+  /* ---------- Bildirimler ---------- */
+  .notif-link{position:relative;display:inline-flex;align-items:center;gap:.35rem}
+  .notif-count{
+    font-family:'Space Mono',monospace;font-size:.68rem;font-weight:700;line-height:1;
+    background:var(--copper);color:#fff;border-radius:999px;padding:.2rem .38rem;
+  }
+  .notif-list{display:grid;gap:.7rem}
+  .notif-item{display:flex;gap:.6rem;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:.65rem}
+  .notif-item:last-child{border-bottom:none;padding-bottom:0}
+  .notif-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--copper);margin-top:.45rem}
+  .notif-item p{font-size:.86rem;line-height:1.5}
+  .notif-sub{color:var(--muted);font-size:.8rem;margin-top:.1rem}
+  .notif-date{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted);display:block;margin-top:.25rem}
+  .review-carrier{
+    font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin:.1rem 0 .15rem;
+  }
+
+  /* ---------- Üretici profili ---------- */
+  /* Güven şeridi (ana sayfa) */
+  .trust-band{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:2rem;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:1.1rem 0;
+  }
+  .trust-item .v{font-family:'Space Mono',monospace;font-weight:700;font-size:1.2rem;color:var(--green-700)}
+  .trust-item .k{font-size:.75rem;color:var(--muted);margin-top:.2rem;line-height:1.45}
+  @media (max-width:700px){ .trust-band{grid-template-columns:1fr;gap:.9rem} }
+  .producer-link{background:none;border:none;padding:0;font:inherit;font-weight:700;color:var(--copper-dark);text-decoration:underline;cursor:pointer}
+  .producer-link:hover{color:var(--copper)}
+  .back-link{margin:.2rem 0 .8rem}
+  .producer-hero{padding:0;overflow:hidden}
+  .producer-banner{
+    height:150px;background-color:var(--green-900);
+    background-image:linear-gradient(120deg,#1d3524 0%,#2f6b3a 55%,#4a8f56 100%);
+    background-size:cover;background-position:center;position:relative;
+  }
+  .producer-banner .banner-tag{
+    position:absolute;left:1.2rem;top:1rem;font-family:'Space Mono',monospace;font-size:.7rem;
+    letter-spacing:.12em;text-transform:uppercase;color:#eaf2e2;background:rgba(29,53,36,.45);
+    border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.2rem .6rem;
+  }
+  .producer-id{display:flex;gap:1rem;align-items:flex-start;padding:0 1.3rem 1rem;flex-wrap:wrap}
+  .producer-avatar{
+    position:relative;z-index:1;
+    width:84px;height:84px;border-radius:50%;background:var(--green-100);color:var(--green-900);
+    display:grid;place-items:center;font-family:'Space Mono',monospace;font-size:1.35rem;font-weight:700;
+    border:3px solid var(--card);margin-top:-44px;flex:none;
+  }
+  .producer-head{flex:1;min-width:200px}
+  .producer-head h1{font-size:1.6rem;color:var(--green-900)}
+  .producer-sub{font-size:.84rem;color:var(--muted);margin-top:.15rem}
+  .producer-rating{display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap;margin-top:.45rem}
+  .producer-rating b{font-family:'Space Mono',monospace;color:var(--green-900)}
+  .producer-actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-left:auto}
+  .producer-contact{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:0 1.3rem 1.2rem;
+    border-top:1px solid var(--rule);margin-top:.2rem;padding-top:.9rem;font-size:.9rem;
+  }
+  .producer-contact .k{
+    display:block;font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:.15rem;
+  }
+  .pf-rating{display:flex;align-items:baseline;gap:.5rem;margin:.2rem 0 .6rem}
+  .pf-rating b{font-family:'Space Mono',monospace;font-size:1.15rem;color:var(--green-900)}
+  .pf-rating span{font-size:.78rem;color:var(--muted)}
+  @media (max-width:860px){ .producer-contact{grid-template-columns:1fr 1fr} }
+  @media (max-width:620px){
+    .producer-avatar{width:68px;height:68px;font-size:1.1rem;margin-top:-34px;border-width:2px}
+    .producer-head{flex:1 1 100%;padding-top:.15rem}
+    .producer-head h1{font-size:1.35rem}
+    .producer-actions{margin-left:0}
+  }
+  @media (max-width:520px){ .producer-contact{grid-template-columns:1fr} }
+
   /* ---------- Erişilebilirlik ---------- */
   *:focus-visible{outline:2.5px solid var(--green-700);outline-offset:2px}
   .modal:focus,.success-card:focus{outline:none}
@@ -973,13 +1047,15 @@ function seedData(){
       text:'Patatesler temiz, toprağı silkelenmiş geldi. Depoda iki hafta dayandı.', createdAt:d(33), reply:null },
     // Taşıyıcı değerlendirmeleri: teslimat sonrası alıcı ve üretici puanlar
     { id:'r9', orderNo:'YK-2025-0140', carrierId:'c2', carrierName:'Anadolu Tır', reviewerId:'u2', reviewerName:'Zeynep Kaya', rating:5,
-      text:'Kasalar hiç ezilmeden geldi, şoför indirmede yardımcı oldu.', createdAt:d(10), reply:null },
+      text:'Kasalar hiç ezilmeden geldi, şoför indirmede yardımcı oldu.', createdAt:d(10),
+      reply:{ text:'Teşekkürler, Antalya hattında her hafta seferimiz var.', createdAt:d(9) } },
     { id:'r10', orderNo:'YK-2025-0129', carrierId:'c1', carrierName:'Ege Tarım Lojistik', reviewerId:'u8', reviewerName:'Ebru Yalçın', rating:4,
       text:'Soğuk zincir iyi çalıştı; randevu saati bir saat kaydı.', createdAt:d(17), reply:null },
     { id:'r11', orderNo:'YK-2025-0133', carrierId:'c3', carrierName:'Marmara Soğuk Zincir', reviewerId:'u7', reviewerName:'Murat Şen', rating:5,
       text:'Bursa çıkışlı yükü aynı gün İstanbul’a ulaştırdı. Fiyat da makul.', createdAt:d(14), reply:null },
     { id:'r12', orderNo:'YK-2025-0121', carrierId:'c4', carrierName:'Çukurova Nakliyat', reviewerId:'u4', reviewerName:'Ayşe Şahin', rating:4,
-      text:'Adana–Ankara hattında düzenli çalışıyorlar, iletişim hızlı.', createdAt:d(24), reply:null },
+      text:'Adana–Ankara hattında düzenli çalışıyorlar, iletişim hızlı.', createdAt:d(24),
+      reply:{ text:'Geri bildiriminiz için teşekkürler; kapasitemizi haftada iki sefere çıkardık.', createdAt:d(23) } },
     { id:'r13', orderNo:'YK-2025-0119', carrierId:'c5', carrierName:'Karadeniz Ekspres', reviewerId:'u6', reviewerName:'Fatma Aydın', rating:5,
       text:'Yükü gece yüklemesiyle aldı, sabah erkenden teslim etti.', createdAt:d(29), reply:null },
     { id:'r14', orderNo:'YK-2025-0127', carrierId:'c2', carrierName:'Anadolu Tır', reviewerId:'u4', reviewerName:'Ayşe Şahin', rating:4,
@@ -1022,6 +1098,9 @@ let state = {
   confirmDeleteId:null,
   profileEditing:false,      // Profilim: bilgi düzenleme modu
   trackTab:'active',         // Sipariş Takip sekmeleri: active | history
+  producerProfileId:null,    // herkese açık üretici profili
+  reviewFilter:'all',        // üretici paneli değerlendirme filtresi: all | unanswered | low
+  notifSeen:{},              // kullanıcı bazında görülmüş bildirim anahtarları
   ...seedData(),
 };
 
@@ -1036,7 +1115,7 @@ if(_savedState){
   const mergedReviews = savedReviews.concat(seedReviews.filter(r=>!knownReviewIds.has(r.id)));
   state = { ...state, ..._savedState, reviews: mergedReviews,
     view: su ? (su.role==='producer' ? 'producer' : 'buyer') : 'landing',   // oturum açıksa anasayfa değil panel
-    matchingArzId:null, matchQtyKg:null, confirmDeleteId:null,
+    matchingArzId:null, matchQtyKg:null, confirmDeleteId:null, producerProfileId:null,
     profileEditing:false, newArzPhoto:null, authNotice:'' };
 }
 
@@ -1334,7 +1413,9 @@ function renderNav(){
   } else {
     const roleTxt = u.role==='producer' ? 'Üretici' : 'Alıcı';
     const roleCls = u.role==='producer' ? 'producer' : 'buyer';
+    const unread = unreadNotifCount(u);
     right = `
+      <button class="nav-link notif-link" onclick="openNotifications()" title="Bildirimler" aria-label="Bildirimler${unread ? ', ' + unread + ' yeni' : ''}">Bildirimler${unread ? `<span class="notif-count">${unread}</span>` : ''}</button>
       <button class="user-chip" onclick="setView('profile')" title="Profilim — ${esc(u.email)}" aria-label="Profilim sayfasını aç">
         <div class="avatar">${esc(initials(u.name))}</div>
         <div class="who">
@@ -1371,6 +1452,14 @@ function renderLanding(){
   const impact = sessionImpact();
   const life = lifetimeImpact();
   const targetPct = Math.min(100, Math.round(life.kg/1000/WASTE_TARGET.ton*100));
+  // Güven şeridi: platformdaki gerçek değerlendirmelerden ağırlıklı ortalama
+  const prodRatings = state.users.filter(x=>x.role==='producer').map(x=>producerRating(x.id)).filter(Boolean);
+  const prodN = prodRatings.reduce((s,r)=>s+r.n,0);
+  const prodAvg = prodN ? prodRatings.reduce((s,r)=>s+r.avg*r.n,0)/prodN : null;
+  const carRatings = state.carriers.map(c=>carrierRating(c.id)).filter(Boolean);
+  const carN = carRatings.reduce((s,r)=>s+r.n,0);
+  const carAvg = carN ? carRatings.reduce((s,r)=>s+r.avg*r.n,0)/carN : null;
+  const reviewTotal = allReviews().length;
   return `
   <div class="container">
     <div class="hero">
@@ -1419,6 +1508,21 @@ function renderLanding(){
       <div class="ib-item"><div class="v">${fmtKg(impact.kg)} </div><div class="k">bu oturumda doğrudan satışla kurtarılan ürün</div></div>
       <div class="ib-item"><div class="v">${fmtTL(impact.tl)}</div><div class="k">aracılı zincire kıyasla önlenen tasarruf kaybı</div></div>
       <div class="ib-item"><div class="v">${impact.n}</div><div class="k">tamamlanan doğrudan eşleştirme</div></div>
+    </div>
+
+    <div class="trust-band">
+      <div class="trust-item">
+        <div class="v">${prodAvg!=null ? `★ ${fmtRating(prodAvg)}` : '—'}</div>
+        <div class="k">üretici ortalama puanı${prodN ? ` · ${prodN} değerlendirme` : ''}</div>
+      </div>
+      <div class="trust-item">
+        <div class="v">${carAvg!=null ? `★ ${fmtRating(carAvg)}` : '—'}</div>
+        <div class="k">taşıyıcı ortalama puanı${carN ? ` · ${carN} değerlendirme` : ''}</div>
+      </div>
+      <div class="trust-item">
+        <div class="v">${reviewTotal}</div>
+        <div class="k">yayınlanmış değerlendirme — hepsi doğrulanmış teslimat sonrası</div>
+      </div>
     </div>
 
     <div class="how" id="fiyat-karsilastirma">
@@ -1677,6 +1781,10 @@ function renderProducer(){
   const myOrders = state.orders.filter(o=>o.producerId===u.id);
   const myReviews = reviewsForProducer(u.id);
   const myRating = producerRating(u.id);
+  const panelReviews = myReviews
+    .filter(r=> state.reviewFilter==='unanswered' ? !r.reply : state.reviewFilter==='low' ? r.rating<=3 : true)
+    .slice()
+    .sort((a,b)=> (Number(!!a.reply) - Number(!!b.reply)) || b.createdAt.localeCompare(a.createdAt));
 
   return `
   <div class="container">
@@ -1755,18 +1863,16 @@ function renderProducer(){
             <h2>Değerlendirmeler</h2>
             <span class="count">${myRating ? `★ ${fmtRating(myRating.avg)} · ${myRating.n} değerlendirme` : ''}</span>
           </div>
+          <div class="track-tabs" style="padding:0 1rem;margin-bottom:.4rem">
+            ${[['all','Tümü'],['unanswered','Yanıtsız'],['low','Düşük puan']].map(([k,l])=>`
+              <button class="track-tab ${state.reviewFilter===k?'active':''}" onclick="setReviewFilter('${k}')">${l}
+                <span class="cnt">(${k==='all' ? myReviews.length : k==='unanswered' ? myReviews.filter(r=>!r.reply).length : myReviews.filter(r=>r.rating<=3).length})</span>
+              </button>`).join('')}
+          </div>
           <div class="review-list">
-            ${myReviews.slice().reverse().map(r=>`
-            <div class="review-item">
-              <div class="review-head">
-                <span class="review-stars" aria-label="${r.rating} / 5">${ratingStars(r.rating)}</span>
-                <span class="review-by">${esc(r.buyerName)} · ${fmtDate(r.createdAt)}</span>
-              </div>
-              ${r.text ? `<p class="review-text">${esc(r.text)}</p>` : ''}
-              ${r.reply
-                ? `<div class="review-reply"><span class="k">Yanıtınız</span><p>${esc(r.reply.text)}</p></div>`
-                : `<button class="btn btn-ghost btn-sm" onclick="openReviewReply('${r.id}')">Yanıtla</button>`}
-            </div>`).join('')}
+            ${panelReviews.length
+              ? panelReviews.map(r=>reviewItemHtml(r, {replyLabel:'Yanıtınız', replyBtn:true})).join('')
+              : `<p class="pf-note">Bu filtrede değerlendirme yok.</p>`}
           </div>
         </div>` : ''}
       </div>
@@ -1814,7 +1920,7 @@ function arzCard(a){
           : `<span class="producer-by">Sizin arzınız</span>
              <button class="btn btn-danger btn-sm" onclick="askDeleteArz('${a.id}')">Sil</button>`
       ) : `
-        <span class="producer-by">Üretici: <b>${esc(a.ownerName)}</b></span>
+        <span class="producer-by">Üretici: <button class="producer-link" onclick="openProducerProfile('${a.ownerId}')" title="${esc(a.ownerName)} profilini gör">${esc(a.ownerName)}</button></span>
         <button class="btn btn-copper" onclick="openMatch('${a.id}')">Eşleştir</button>`}
     </div>
   </div>`;
@@ -1938,7 +2044,15 @@ function renderOrders(){
   const active = mine.filter(o=>o.status!=='delivered' && o.status!=='cancelled' && !(o.status==='created' && !o.confirmed));
   const history = mine.filter(o=>o.status==='delivered');
   const cancelled = mine.filter(o=>o.status==='cancelled');
-  const list = state.trackTab==='active' ? active : state.trackTab==='cancelled' ? cancelled : history;
+  const baseList = state.trackTab==='active' ? active : state.trackTab==='cancelled' ? cancelled : history;
+  // Sıra sizde olan siparişler listenin başında durur
+  const canActNow = o => {
+    const a = ORDER_ACTIONS[o.status];
+    if(!a) return false;
+    const mine = (a.by==='producer' && o.producerId===u.id) || (a.by==='buyer' && o.buyerId===u.id);
+    return mine && !(o.status==='created' && !o.confirmed);
+  };
+  const list = baseList.slice().sort((a,b)=> Number(canActNow(b)) - Number(canActNow(a)));
 
   const emptyTxt = state.trackTab==='active'
     ? 'Aktif siparişiniz yok.<br>Bir eşleştirme onaylandığında siparişiniz burada görünür.'
@@ -2049,6 +2163,17 @@ function orderTrackCard(o){
 }
 
 function setTrackTab(tab){ state.trackTab=tab; render(); }
+function setReviewFilter(k){ state.reviewFilter=k; render(); }
+/* Üreticinin yanıtlayabileceği değerlendirme mi? (üretici veya taşıyıcı sahibi) */
+function canReplyToReview(r,u){
+  if(!r || !u) return false;
+  if(r.producerId) return r.producerId===u.id;
+  if(r.carrierId){
+    const c = state.carriers.find(x=>x.id===r.carrierId);
+    return !!(c && c.ownerId===u.id);
+  }
+  return false;
+}
 
 function openOrderTracking(no){
   const o = state.orders.find(x=>x.no===no);
@@ -2161,6 +2286,7 @@ function carrierReviewBlock(o){
         <span class="review-by">Taşıyıcı değerlendirmeniz · ${esc(mine.carrierName || o.carrierName)} · ${fmtDate(mine.createdAt)}</span>
       </div>
       ${mine.text ? `<p class="review-text">${esc(mine.text)}</p>` : ''}
+      ${mine.reply ? `<div class="review-reply"><span class="k">Taşıyıcı yanıtı</span><p>${esc(mine.reply.text)}</p></div>` : ''}
     </div>`;
 }
 
@@ -2275,7 +2401,7 @@ function openReviewReply(id){
   const r = allReviews().find(x=>x.id===id), u = state.user;
   if(!r || !u) return;
   if(isDemoSession(u)) return blockDemoTransaction('değerlendirme yanıtı');
-  if(r.producerId!==u.id){ showToast('Yanıtı yalnızca değerlendirilen üretici yazabilir.'); return; }
+  if(!canReplyToReview(r,u)){ showToast('Yanıtı yalnızca değerlendirilen taraf yazabilir.'); return; }
   if(r.reply){ showToast('Bu değerlendirme zaten yanıtlandı.'); return; }
   _modalReturnFocus = document.activeElement;
   _replyReviewId = id;
@@ -2284,8 +2410,8 @@ function openReviewReply(id){
     <div class="modal confirm-modal" role="dialog" aria-modal="true" aria-labelledby="rp-title">
       <div class="modal-head">
         <div>
-          <h3 id="rp-title">Değerlendirmeyi yanıtla</h3>
-          <div class="sub">${esc(r.buyerName)} · ${ratingStars(r.rating)}</div>
+          <h3 id="rp-title">${r.carrierId ? 'Taşıyıcı değerlendirmesini yanıtla' : 'Değerlendirmeyi yanıtla'}</h3>
+          <div class="sub">${esc(r.buyerName || r.reviewerName || 'Kullanıcı')} · ${ratingStars(r.rating)}${r.carrierId ? ` · ${esc(r.carrierName || '')}` : ''}</div>
         </div>
         <button class="x-btn" onclick="closeReviewModal()" aria-label="Kapat">×</button>
       </div>
@@ -2314,7 +2440,7 @@ function submitReviewReply(e){
   if(e && e.preventDefault) e.preventDefault();
   const r = allReviews().find(x=>x.id===_replyReviewId), u = state.user;
   if(!r || !u) return false;
-  if(r.producerId!==u.id){ showToast('Yanıtı yalnızca değerlendirilen üretici yazabilir.'); return false; }
+  if(!canReplyToReview(r,u)){ showToast('Yanıtı yalnızca değerlendirilen taraf yazabilir.'); return false; }
   const val = String(($('#rp-text')||{}).value || '').trim();
   if(val.length<3){
     const err = $('#rp-err');
@@ -2396,6 +2522,10 @@ function cancelOrder(no){
 
 /* --------------------------- Lojistik ağı ----------------------------- */
 function renderLogistics(){
+  const owned = state.user ? state.carriers.filter(c=>c.ownerId===state.user.id) : [];
+  const ownedReviews = [];
+  owned.forEach(c=>reviewsForCarrier(c.id).forEach(r=>ownedReviews.push({ c, r })));
+  ownedReviews.sort((a,b)=> b.r.createdAt.localeCompare(a.r.createdAt));
   return `
   <div class="container">
     <div class="page-head">
@@ -2438,6 +2568,18 @@ function renderLogistics(){
       </div>
 
       <div>
+        ${owned.length ? `
+        <div class="card orders" style="margin-bottom:1.1rem">
+          <div class="section-title" style="padding:.9rem 1rem 0;margin-bottom:.3rem">
+            <h2>Taşıyıcı değerlendirmelerim</h2>
+            <span class="count">${ownedReviews.length} değerlendirme</span>
+          </div>
+          <div class="review-list">
+            ${ownedReviews.length ? ownedReviews.map(x=>`
+              <div class="review-carrier">${esc(x.c.name)} · ${esc(x.c.from)} → ${esc(x.c.to)}</div>
+              ${reviewItemHtml(x.r, {replyLabel:'Yanıtınız', replyBtn:true})}`).join('') : `<p class="pf-note">Firmalarınıza henüz değerlendirme gelmedi. Teslim edilen siparişlerden sonra alıcı ve üreticiler puan verebilir.</p>`}
+          </div>
+        </div>` : ''}
         <div class="section-title">
           <h2>Ağdaki Taşıyıcılar</h2>
           <span class="count">${state.carriers.length} firma</span>
@@ -2464,6 +2606,159 @@ function renderLogistics(){
     </div>
   </div>`;
 }
+
+/* -------------------- Herkese açık üretici profili -------------------- */
+function openProducerProfile(ownerId){
+  const p = state.users.find(x=>x.id===ownerId);
+  if(!p){ showToast('Üretici bulunamadı.'); return; }
+  state.producerProfileId = ownerId;
+  setView('producer-profile');
+}
+function backFromProfile(){
+  const u = state.user;
+  setView(u ? (u.role==='producer' ? 'producer' : 'buyer') : 'landing');
+}
+function reviewItemHtml(r, opts){
+  const o = opts || {};
+  const name = r.buyerName || r.reviewerName || 'Alıcı';
+  return `
+  <div class="review-item">
+    <div class="review-head">
+      <span class="review-stars" aria-label="${r.rating} / 5">${ratingStars(r.rating)}</span>
+      <span class="review-by">${esc(name)} · ${fmtDate(r.createdAt)}</span>
+    </div>
+    ${r.text ? `<p class="review-text">${esc(r.text)}</p>` : ''}
+    ${r.reply ? `<div class="review-reply"><span class="k">${esc(o.replyLabel || 'Yanıt')}</span><p>${esc(r.reply.text)}</p></div>` : ''}
+    ${o.replyBtn && !r.reply ? `<button class="btn btn-ghost btn-sm" onclick="openReviewReply('${r.id}')">Yanıtla</button>` : ''}
+  </div>`;
+}
+
+function renderProducerProfile(){
+  const p = state.users.find(x=>x.id===state.producerProfileId);
+  if(!p){
+    return `<div class="container"><div class="empty"><div class="big">?</div>Üretici bulunamadı.
+      <div style="margin-top:.9rem"><button class="btn btn-ghost btn-sm" onclick="setView('landing')">Ana sayfaya dön</button></div></div></div>`;
+  }
+  const arzlar = state.arzlar.filter(a=>a.ownerId===p.id);
+  const rating = producerRating(p.id);
+  const reviews = reviewsForProducer(p.id).slice().sort((a,b)=> b.createdAt.localeCompare(a.createdAt));
+  const distance = state.user ? distanceBetween(state.user.province, p.province) : null;
+  const bannerPhoto = (arzlar.find(a=>a.photo) || {}).photo;
+  const isSelf = state.user && state.user.id===p.id;
+  return `
+  <div class="container">
+    <button class="btn btn-ghost btn-sm back-link" onclick="backFromProfile()">← Geri</button>
+
+    <div class="card producer-hero">
+      <div class="producer-banner"${bannerPhoto ? ` style="background-image:linear-gradient(120deg,rgba(29,53,36,.82),rgba(47,107,58,.72)),url('${bannerPhoto}')"` : ''}>
+        <span class="banner-tag">Üretici profili</span>
+      </div>
+      <div class="producer-id">
+        <div class="producer-avatar" aria-hidden="true">${esc(initials(p.name))}</div>
+        <div class="producer-head">
+          <h1>${esc(p.name)}</h1>
+          <div class="producer-sub">${esc(p.province)}${distance!=null ? ` · size ≈ ${fmtNum(distance)} km` : ''} · ${arzlar.length} aktif ilan</div>
+          <div class="producer-rating">
+            ${rating
+              ? `<span class="review-stars" aria-label="${fmtRating(rating.avg)} / 5">${ratingStars(Math.round(rating.avg))}</span> <b>${fmtRating(rating.avg)}</b> <span class="review-by">/ 5 · ${rating.n} değerlendirme</span>`
+              : `<span class="review-by">Henüz değerlendirme yok — yeni üretici.</span>`}
+          </div>
+        </div>
+        <div class="producer-actions">
+          ${isSelf
+            ? `<button class="btn btn-ghost btn-sm" onclick="setView('producer')">Panelime dön</button>`
+            : (state.user ? `<button class="btn btn-primary btn-sm" onclick="setView('buyer')">Alıcı paneline dön</button>` : '')}
+        </div>
+      </div>
+      <div class="producer-contact">
+        <div><span class="k">Konum</span>${esc(p.province)}</div>
+        <div><span class="k">Telefon</span><span class="mono">${esc(p.phone || '—')}</span></div>
+        <div><span class="k">E-posta</span><span class="mono">${esc(p.email)}</span></div>
+        <div><span class="k">Satış biçimi</span>Aracısız, doğrudan üreticiden</div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:1.7rem">
+      <h2>Arzları</h2>
+      <span class="count">${arzlar.length} ilan</span>
+    </div>
+    <div class="listings">
+      ${arzlar.length ? arzlar.map(arzCard).join('') : `<div class="empty"><div class="big">0</div>Bu üreticinin şu anda aktif ilanı yok.</div>`}
+    </div>
+
+    <div class="section-title" style="margin-top:1.9rem">
+      <h2>Değerlendirmeler</h2>
+      <span class="count">${rating ? `★ ${fmtRating(rating.avg)} · ${rating.n} değerlendirme` : 'henüz yok'}</span>
+    </div>
+    ${reviews.length
+      ? `<div class="card review-list">${reviews.map(r=>reviewItemHtml(r, { replyLabel: p.name + ' yanıtladı' })).join('')}</div>`
+      : `<div class="empty"><div class="big">☆</div>Bu üretici henüz değerlendirilmedi.</div>`}
+  </div>`;
+}
+
+/* --------------------------- Bildirimler ------------------------------ */
+function notifItemsFor(u){
+  if(!u) return [];
+  const items = [];
+  if(u.role==='producer'){
+    reviewsForProducer(u.id).forEach(r=>{
+      items.push({ key:'rev:'+r.id, date:r.createdAt, text:`${r.buyerName} sizi ${r.rating} yıldızla değerlendirdi.`, sub:r.text || '' });
+    });
+  }
+  allReviews().forEach(r=>{
+    if(!r.reply) return;
+    if(r.buyerId===u.id || r.reviewerId===u.id){
+      const who = r.producerId
+        ? ((state.users.find(x=>x.id===r.producerId) || {}).name || 'Üretici')
+        : (r.carrierName || 'Taşıyıcı');
+      items.push({ key:'rep:'+r.id, date:r.reply.createdAt, text:`${who} değerlendirmenizi yanıtladı.`, sub:r.reply.text });
+    }
+  });
+  state.carriers.filter(c=>c.ownerId===u.id).forEach(c=>{
+    reviewsForCarrier(c.id).forEach(r=>{
+      items.push({ key:'car:'+r.id, date:r.createdAt, text:`${r.reviewerName || 'Bir kullanıcı'} ${esc(c.name)} firmasını ${r.rating} yıldızla değerlendirdi.`, sub:r.text || '' });
+    });
+  });
+  return items.sort((a,b)=> String(b.date).localeCompare(String(a.date)));
+}
+function unreadNotifCount(u){
+  if(!u) return 0;
+  const seen = (state.notifSeen && state.notifSeen[u.id]) || [];
+  return notifItemsFor(u).filter(i=>seen.indexOf(i.key)<0).length;
+}
+function openNotifications(){
+  const u = state.user;
+  if(!u) return;
+  const items = notifItemsFor(u);
+  _modalReturnFocus = document.activeElement;
+  state.notifSeen = state.notifSeen || {};
+  state.notifSeen[u.id] = items.map(i=>i.key);
+  persist();
+  $('#modal-root').innerHTML = `
+  <div class="overlay" onclick="if(event.target===this)closeNotifications()">
+    <div class="modal confirm-modal" role="dialog" aria-modal="true" aria-labelledby="nf-title">
+      <div class="modal-head">
+        <div><h3 id="nf-title">Bildirimler</h3><div class="sub">${items.length} kayıt</div></div>
+        <button class="x-btn" onclick="closeNotifications()" aria-label="Kapat">×</button>
+      </div>
+      <div class="modal-body">
+        ${items.length ? `<div class="notif-list">${items.map(i=>`
+          <div class="notif-item">
+            <span class="notif-dot" aria-hidden="true"></span>
+            <div>
+              <p>${esc(i.text)}</p>
+              ${i.sub ? `<p class="notif-sub">“${esc(i.sub)}”</p>` : ''}
+              <span class="notif-date">${fmtDate(i.date)}</span>
+            </div>
+          </div>`).join('')}</div>` : `<p class="pf-note">Yeni bildirim yok. Değerlendirme ve yanıtlar burada birikir.</p>`}
+      </div>
+      <div class="modal-foot"><button class="btn btn-ghost" onclick="closeNotifications()">Kapat</button></div>
+    </div>
+  </div>`;
+  focusModal();
+  renderNav();
+}
+function closeNotifications(){ $('#modal-root').innerHTML=''; restoreModalFocus(); }
 
 /* --------------------------- Profilim --------------------------------- */
 function renderProfile(){
@@ -2554,7 +2849,35 @@ function renderProfile(){
           <span class="chip plain">${fmtTL(a.qtyKg*a.priceKg)}</span>
         </div>`).join('') : `<div class="pf-note">${u.role==='producer' ? 'Henüz ilanınız yok. Üretici Paneli’nden ilk ilanınızı yayınlayın.' : 'İlan yalnızca üretici hesaplarında görünür.'}</div>`}
     </div>
+
+    ${profileRatingCard(u)}
   </div>`;
+}
+
+/* Profilim: üreticinin aldığı puanlar / alıcının yazdığı değerlendirmeler */
+function profileRatingCard(u){
+  const isProducer = u.role==='producer';
+  const rating = isProducer ? producerRating(u.id) : null;
+  const received = isProducer ? reviewsForProducer(u.id).slice().sort((a,b)=>b.createdAt.localeCompare(a.createdAt)) : [];
+  const written = allReviews().filter(r=>r.buyerId===u.id && r.producerId).slice().sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+  const carrierWritten = allReviews().filter(r=>r.reviewerId===u.id && r.carrierId).slice().sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+  const list = isProducer ? received : written;
+  return `
+    <div class="card pf-card" style="margin-top:1rem">
+      <div class="section-title" style="margin-bottom:.4rem">
+        <h2>${isProducer ? 'Puanım' : 'Değerlendirmelerim'}</h2>
+        <span class="count">${isProducer
+          ? (rating ? `★ ${fmtRating(rating.avg)} · ${rating.n} değerlendirme` : 'henüz puan yok')
+          : `${written.length} üretici · ${carrierWritten.length} taşıyıcı değerlendirmesi`}</span>
+      </div>
+      ${isProducer && rating ? `<div class="pf-rating"><span class="review-stars" aria-label="${fmtRating(rating.avg)} / 5">${ratingStars(Math.round(rating.avg))}</span><b>${fmtRating(rating.avg)}</b><span>/ 5 · ${rating.n} değerlendirme</span></div>` : ''}
+      ${list.length
+        ? `<div class="review-list" style="padding-left:0;padding-right:0">${list.map(r=>reviewItemHtml(r, {replyLabel:'Yanıtınız', replyBtn: isProducer})).join('')}</div>`
+        : `<p class="pf-note">${isProducer
+            ? 'İlk siparişiniz teslim edildiğinde alıcı sizi puanlayabilir; puanınız burada ve ilanlarınızda görünür.'
+            : 'Teslim edilen siparişlerinizin ardından üretici ve taşıyıcı için değerlendirme yazabilirsiniz. Yazdıklarınız burada listelenir.'}</p>`}
+      ${!isProducer && carrierWritten.length ? `<div class="review-list" style="padding-left:0;padding-right:0;margin-top:.9rem">${carrierWritten.map(r=>reviewItemHtml(r, {replyLabel:(r.carrierName||'Taşıyıcı') + ' yanıtı', replyBtn:false})).join('')}</div>` : ''}
+    </div>`;
 }
 
 /* -------------------- Profil bilgilerini düzenleme --------------------- */
@@ -2780,6 +3103,7 @@ function render(){
   const GUARDED = { producer:'Üretici Paneli', buyer:'Alıcı Paneli', logistics:'Lojistik Ağı', orders:'Sipariş Takibi', profile:'Profilim' };
 
   if(v==='auth'){ $('#app').innerHTML = renderAuth(); return; }
+  if(v==='producer-profile'){ $('#app').innerHTML = renderProducerProfile(); return; }
 
   // Etki panosu sayaçları, landing her çizildiğinde yumuşak sayımla başlar
   if(v==='landing') requestAnimationFrame(animateCounters);
@@ -3579,6 +3903,7 @@ function handleAddCarrier(e){
   state.carriers.push({
     id:'c'+Date.now().toString(36), name, from, to, capacityTon, rateTon,
     contact: state.user ? state.user.phone : '—',
+    ownerId: state.user ? state.user.id : null,   // sahibi, gelen değerlendirmeleri yanıtlayabilir
   });
   persist();
   render();
