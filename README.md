@@ -116,7 +116,17 @@ Ek bir kurulum gerektirmez:
 2. Herhangi bir modern tarayıcıda açın (çift tık yeterli).
 3. Ya da kurulum gerektirmeden **canlı demoyu** açın: [selmabozkurt34.github.io/yesil-kopru](https://selmabozkurt34.github.io/yesil-kopru/)
 
-Canlı demo GitHub Pages ile `main` dalından yayınlanır; `yesil-kopru.html` ve `index.html` her push'ta otomatik yenilenir.
+Canlı demo GitHub Pages ile `main` dalından yayınlanır. `index.html` yalnızca kök adresi uygulamaya yönlendiren küçük bir dosyadır; **tek kaynak `yesil-kopru.html`'dir**, ikinci bir kopya tutulmaz.
+
+### Depo düzeni
+
+| Dosya | Rol |
+|---|---|
+| `yesil-kopru.html` | Uygulamanın tamamı (tek dosya, logo gömülü) |
+| `index.html` | GitHub Pages kök adresini uygulamaya yönlendirir |
+| `logo.webp` | README'de kullanılan logo |
+| `SUNUM-NOTLARI.md` | 6 dakikalık demo senaryosu, jüri soru-cevabı, geçiş planı |
+| `README.md` | Proje dokümanı |
 
 Önerilen demo akışı: **"Demo hesabıyla dene"** ile **Alıcı (Zeynep)** seçip paneli gezin → kategori filtresi ve sıralama seçeneklerini gösterin → işlem aşamasına geçerken **gerçek bir hesapla** devam edin (hızlıca kayıt olun ya da önceden açtığınız üretici + alıcı hesaplarını kullanın) → bir arzda **Eşleştir** deyin → miktarı kısmi alım için düşürüp kalan miktarın arzda kalacağını gösterin → maliyet dökümü ve tasarrufu inceleyin → **Alım-Satımı Onayla** → **Siparişi Takip Et** deyip durum akışını açın → üretici hesabıyla siparişi yola çıkarın, alıcı hesabıyla **Teslim Aldım** ile tamamlayın. (Demo hesaplar işlem yapmaz; Eşleştir–Onay adımları kendi hesabınızı ister.)
 
