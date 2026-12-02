@@ -24,8 +24,9 @@
     --copper-dark:#8f451f;
     --copper-soft:#f3e2d3;
     --red:#a33a2a;
-    --shadow:0 10px 30px rgba(38,48,31,.10);
-    --radius:14px;
+    --shadow:none;
+    --radius:6px;
+    --rule:#d8cfb4;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   /* Atla bağlantısı: klavyeyle ilk sekmede görünür olur */
@@ -43,12 +44,12 @@
   html{scroll-behavior:smooth}
   body{
     font-family:'Manrope',system-ui,-apple-system,sans-serif;
-    background:var(--bg);
+    background:radial-gradient(rgba(38,48,31,.04) .6px,transparent .6px) 0 0/4px 4px,var(--bg);
     color:var(--ink);
     line-height:1.55;
     min-height:100vh;
   }
-  h1,h2,h3,.brand-name{font-family:'Fraunces',Georgia,serif;line-height:1.2}
+  h1,h2,h3,.brand-name{font-family:'Fraunces',Georgia,serif;line-height:1.18;letter-spacing:-.015em;font-weight:600}
   .mono{font-family:'Space Mono',ui-monospace,monospace}
   a{color:inherit}
   button{font-family:inherit;cursor:pointer}
@@ -57,7 +58,7 @@
   /* ---------- Buttons ---------- */
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
-    border:none;border-radius:10px;padding:.62rem 1.15rem;
+    border:none;border-radius:5px;padding:.6rem 1.1rem;
     font-weight:700;font-size:.92rem;transition:all .15s ease;
     text-decoration:none;white-space:nowrap;
   }
@@ -87,7 +88,7 @@
   /* ---------- Nav ---------- */
   .nav{
     position:sticky;top:0;z-index:50;
-    background:rgba(245,241,230,.92);backdrop-filter:blur(8px);
+    background:rgba(245,241,230,.97);
     border-bottom:1px solid var(--line);
   }
   .nav-inner{
@@ -97,7 +98,7 @@
   .brand{display:flex;align-items:center;gap:.6rem;background:none;border:none;padding:0}
   .brand svg{display:block}
   .brand-name{font-size:1.3rem;font-weight:700;color:var(--green-900)}
-  .brand-sub{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-family:'Space Mono',monospace;display:block;margin-top:-2px}
+  .brand-sub{font-size:.72rem;letter-spacing:.01em;color:var(--muted);font-family:'Fraunces',Georgia,serif;font-style:italic;display:block;margin-top:-3px}
   .nav-links{display:flex;align-items:center;gap:.25rem;margin-left:.5rem}
   .nav-link{
     background:none;border:none;padding:.45rem .7rem;border-radius:8px;
@@ -130,32 +131,29 @@
   .page-head h1{font-size:1.9rem;color:var(--green-900)}
   .page-head p{color:var(--muted);margin-top:.35rem;max-width:60ch}
   .card{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:var(--shadow);
+    background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);
   }
   .grid{display:grid;gap:1rem}
 
   /* ---------- Landing ---------- */
-  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;padding-top:1.5rem}
+  .hero{display:grid;grid-template-columns:1.18fr .82fr;gap:2.6rem;align-items:center;padding-top:2rem}
   .kicker{
-    display:inline-flex;align-items:center;gap:.45rem;
-    font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--copper-dark);background:var(--copper-soft);
-    border:1px solid #e4c9b2;border-radius:999px;padding:.35rem .8rem;margin-bottom:1.1rem;
+    display:inline-block;font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.09em;
+    color:var(--copper-dark);padding:0 0 .35rem;margin-bottom:1.1rem;border-bottom:1.5px solid var(--copper);
   }
-  .hero h1{font-size:clamp(2rem,4.4vw,3.1rem);color:var(--green-900);font-weight:700}
-  .hero h1 em{font-style:normal;color:var(--copper)}
-  .hero .lede{margin-top:1.1rem;font-size:1.03rem;color:#4a5640;max-width:58ch}
-  .hero .lede strong{color:var(--copper-dark)}
-  .hero-ctas{display:flex;gap:.75rem;margin-top:1.5rem;flex-wrap:wrap}
-  .hero-note{margin-top:.8rem;font-size:.8rem;color:var(--muted)}
-  .stat-pills{display:flex;gap:.7rem;margin-top:1.6rem;flex-wrap:wrap}
+  .hero h1{font-size:clamp(1.85rem,3.6vw,2.55rem);color:var(--green-900);max-width:24ch}
+  .hero h1 em{font-style:italic;color:var(--copper);font-weight:500}
+  .hero .lede{margin-top:1.2rem;font-size:1rem;color:#414d38;max-width:54ch}
+  .hero .lede strong{color:var(--ink);font-weight:700}
+  .hero-ctas{display:flex;gap:.7rem;margin-top:1.6rem;flex-wrap:wrap;align-items:center}
+  .hero-note{margin-top:.9rem;font-size:.78rem;color:var(--muted)}
+  .stat-pills{display:flex;gap:0;margin-top:2rem;flex-wrap:wrap;border-top:1px solid var(--rule)}
   .stat-pill{
-    background:var(--card);border:1px solid var(--line);border-radius:12px;
-    padding:.6rem .95rem;box-shadow:var(--shadow);
+    background:none;border:none;border-radius:0;padding:.8rem 1.6rem .2rem 0;margin-right:1.6rem;
   }
-  .stat-pill .num{font-family:'Space Mono',monospace;font-weight:700;font-size:1.15rem;color:var(--copper)}
-  .stat-pill .lbl{font-size:.72rem;color:var(--muted)}
+  .stat-pill + .stat-pill{border-left:1px solid var(--rule);padding-left:1.6rem;margin-right:0}
+  .stat-pill .num{font-family:'Space Mono',monospace;font-weight:700;font-size:1.05rem;color:var(--ink);letter-spacing:-.02em}
+  .stat-pill .lbl{font-size:.72rem;color:var(--muted);max-width:15ch}
 
   .illus-wrap{position:relative}
   .illus{width:100%;height:auto;display:block}
@@ -169,86 +167,89 @@
     100%{transform:translateX(158px);opacity:1}
   }
   .illus-caption{
-    text-align:center;font-size:.78rem;color:var(--muted);margin-top:.4rem;
-    font-family:'Space Mono',monospace;letter-spacing:.06em;
+    text-align:left;font-size:.86rem;color:var(--muted);margin-top:.2rem;max-width:34ch;
+    font-family:'Fraunces',Georgia,serif;font-style:italic;border-top:1px solid var(--rule);padding-top:.55rem;
   }
 
-  .how{margin-top:3.5rem}
-  .how h2{font-size:1.45rem;color:var(--green-900);margin-bottom:1.1rem}
-  .how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
-  .how-step{padding:1.1rem 1.15rem}
+  .how{margin-top:3.4rem}
+  .how h2{font-size:1.4rem;color:var(--green-900);margin-bottom:1.1rem;max-width:34ch}
+  .how-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 2.8rem;border-top:1px solid var(--rule)}
+  .how-step{padding:1.15rem 0;background:none;border:none;border-bottom:1px solid var(--rule);border-radius:0}
   .how-step .n{
-    font-family:'Space Mono',monospace;font-weight:700;color:#fff;background:var(--green-700);
-    width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:.8rem;margin-bottom:.6rem;
+    font-family:'Space Mono',monospace;font-weight:700;color:var(--copper);background:none;
+    width:auto;height:auto;display:block;font-size:.72rem;margin-bottom:.3rem;border-radius:0;
   }
-  .how-step h3{font-size:1rem;margin-bottom:.25rem}
-  .how-step p{font-size:.83rem;color:var(--muted)}
+  .how-step h3{font-size:1rem;margin-bottom:.25rem;font-weight:600}
+  .how-step p{font-size:.85rem;color:var(--muted);max-width:46ch}
   .src-note{font-size:.72rem;color:var(--muted);margin-top:.45rem}
   /* Etki panosu (koyu yeşil bant) */
   .impact-board{
-    margin-top:3rem;background:linear-gradient(135deg,var(--green-900),var(--green-800));
-    color:#fff;border-radius:var(--radius);padding:2.2rem 2rem;box-shadow:var(--shadow);
+    margin-top:3.4rem;background:var(--green-900);
+    color:#fff;border-radius:var(--radius);padding:2.2rem 2rem;
   }
   .impact-board .ib-head h2{font-size:1.5rem;color:#fff}
   .impact-board .ib-head p{opacity:.8;font-size:.9rem;max-width:64ch;margin-top:.35rem}
-  .ib-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem}
-  .ib-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:1.3rem 1.2rem}
-  .ib-card .v{font-family:'Space Mono',monospace;font-weight:700;font-size:2rem;line-height:1.1;color:#fff}
+  .ib-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:1.6rem}
+  .ib-card{background:none;border:none;border-top:1px solid rgba(255,255,255,.22);border-radius:0;padding:.9rem 0 0}
+  .ib-card .v{font-family:'Space Mono',monospace;font-weight:700;font-size:1.75rem;line-height:1.1;color:#fff;letter-spacing:-.03em}
   .ib-card .v small{font-size:.95rem;opacity:.75;font-weight:400}
   .ib-card .k{font-size:.76rem;opacity:.75;margin-top:.45rem;line-height:1.45}
-  .ib-goal{margin-top:1.5rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:1.1rem 1.2rem}
+  .ib-goal{margin-top:1.8rem;background:none;border:none;border-top:1px solid rgba(255,255,255,.22);border-radius:0;padding:1rem 0 0}
   .ib-goal .g-head{display:flex;justify-content:space-between;align-items:baseline;font-size:.86rem;flex-wrap:wrap;gap:.4rem}
   .ib-goal .g-head .mono{font-family:'Space Mono',monospace;font-weight:700;color:#f3c48c}
   .ib-goal .g-bar{height:10px;border-radius:999px;background:rgba(255,255,255,.15);margin-top:.6rem;overflow:hidden}
-  .ib-goal .g-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#8fbf6a,#f3c48c);transition:width 1.2s cubic-bezier(.22,.61,.36,1)}
+  .ib-goal .g-fill{height:100%;border-radius:0;background:#e2b071;transition:width 1.2s cubic-bezier(.22,.61,.36,1)}
   .ib-goal .g-note{font-size:.72rem;opacity:.75;margin-top:.65rem;line-height:1.55}
   .impact-band{
-    margin-top:2.2rem;background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);
+    margin-top:2.4rem;background:none;border:none;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);border-radius:0;
     display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden;
   }
-  .impact-band .ib-item{padding:1.1rem 1.3rem;border-right:1px solid var(--line)}
+  .impact-band .ib-item{padding:1rem 1.4rem 1rem 0;border-right:1px solid var(--rule)}
+  .impact-band .ib-item + .ib-item{padding-left:1.4rem}
   .impact-band .ib-item:last-child{border-right:none}
   .impact-band .v{font-family:'Space Mono',monospace;font-weight:700;font-size:1.4rem;color:var(--green-700)}
   .impact-band .k{font-size:.74rem;color:var(--muted);margin-top:.15rem}
-  .cmp-card{padding:1.2rem 1.3rem;margin-top:1rem}
+  .cmp-card{padding:1.2rem 1.3rem;margin-top:1rem;overflow-x:auto}
   .cmp-table{width:100%;border-collapse:collapse;font-size:.86rem}
   .cmp-table th{
-    text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
-    font-family:'Space Mono',monospace;padding:.5rem .6rem;border-bottom:2px solid var(--line);
+    text-align:left;font-size:.74rem;letter-spacing:0;color:var(--muted);font-weight:700;
+    padding:.5rem .6rem;border-bottom:1.5px solid var(--ink);
   }
   .cmp-table td{padding:.6rem;border-bottom:1px solid var(--line)}
   .cmp-table tr:last-child td{border-bottom:none}
   .cmp-table .mono{font-family:'Space Mono',monospace;font-size:.8rem}
+  .cmp-table .chip{background:none;border-radius:0;padding:0;font-family:inherit;font-size:.8rem;font-weight:700;color:var(--copper-dark)}
   .cmp-note{font-size:.7rem;color:var(--muted);margin-top:.8rem;line-height:1.5}
-  .method-card{padding:1.2rem 1.3rem;margin-top:1rem;display:grid;gap:.9rem}
+  .method-card{padding:1.3rem 0 0;margin-top:1.2rem;display:grid;gap:1rem;background:none;border:none;border-top:1px solid var(--rule);border-radius:0}
   .m-row{display:flex;gap:.8rem;align-items:flex-start;font-size:.86rem;line-height:1.55}
   .m-row .m-n{
-    flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
-    background:var(--green-700);color:#fff;font-weight:800;font-size:.78rem;font-family:'Space Mono',monospace;
+    flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+    background:none;color:var(--copper);border:1px solid var(--copper);font-weight:700;font-size:.72rem;font-family:'Space Mono',monospace;
   }
   .method-hint{
     margin-top:.8rem;font-size:.7rem;color:var(--muted);line-height:1.5;
     border-top:1px dashed var(--line);padding-top:.7rem;
   }
   .how-sub{font-size:.88rem;color:var(--muted);max-width:72ch}
-  .biz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
-  .biz-card{padding:1.2rem 1.3rem}
-  .biz-card h3{font-size:1.02rem;color:var(--green-900);margin-bottom:.5rem}
+  .biz-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 2.4rem;margin-top:1.4rem;border-top:1px solid var(--rule);padding-top:1.3rem}
+  .biz-card:first-child{grid-column:1/-1;padding-bottom:1.2rem;border-bottom:1px solid var(--rule)}
+  .biz-card:first-child p{max-width:64ch}
+  .biz-card{background:none;border:none;border-radius:0;padding:0}
+  .biz-card h3{font-size:1rem;color:var(--green-900);margin-bottom:.45rem;font-weight:600}
   .biz-card p{font-size:.84rem;color:var(--ink);line-height:1.55}
   .cta-band{
-    margin-top:3rem;border-radius:var(--radius);
-    background:linear-gradient(120deg,var(--green-900),var(--green-700));
-    color:#fff;padding:2.2rem 2rem;display:flex;align-items:center;justify-content:space-between;
-    gap:1.5rem;flex-wrap:wrap;box-shadow:var(--shadow);
+    margin-top:3.6rem;border-radius:0;border-top:2px solid var(--green-900);
+    background:none;color:var(--ink);padding:1.8rem 0 0;display:flex;align-items:center;justify-content:space-between;
+    gap:1.5rem;flex-wrap:wrap;
   }
-  .cta-band h2{font-size:1.5rem}
-  .cta-band p{opacity:.85;font-size:.92rem;margin-top:.3rem;max-width:52ch}
-  .cta-band .btn-copper{box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .cta-band h2{font-size:1.3rem;max-width:26ch}
+  .cta-band p{opacity:1;color:var(--muted);font-size:.92rem;margin-top:.35rem;max-width:48ch}
+  .cta-band .btn-copper{box-shadow:none}
 
   /* ---------- Auth ---------- */
   .auth-wrap{max-width:920px;margin:1.5rem auto 0;display:grid;grid-template-columns:.9fr 1.1fr;gap:1.5rem;align-items:stretch}
   .auth-side{
-    background:linear-gradient(160deg,var(--green-900),var(--green-700));color:#fff;
+    background:var(--green-900);color:#fff;
     border-radius:var(--radius);padding:2rem 1.7rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;
   }
   .auth-side h2{font-size:1.5rem}
@@ -382,7 +383,7 @@
   .listing-photo img{width:100%;height:100%;object-fit:cover;display:block}
   .listing-photo.ph-fallback{
     display:grid;place-items:center;
-    background:linear-gradient(135deg,var(--green-100) 0%,#f3ecd9 60%,var(--copper-soft) 130%);
+    background:#e9e3cd;
   }
   .listing-photo.ph-fallback span{
     font-family:'Space Mono',monospace;font-weight:700;font-size:1.5rem;letter-spacing:.08em;
@@ -580,7 +581,7 @@
   .cost-row.total .v{font-size:1.35rem;color:var(--copper)}
   .savings{
     margin-top:1rem;border-radius:12px;padding:1rem 1.2rem;
-    background:linear-gradient(120deg,var(--green-100),#f0ead6);border:1.5px solid #cfe0c4;
+    background:#eef2e6;border:1px solid #cfdcc2;
     display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
   }
   .savings .lbl{font-size:.82rem;color:var(--green-900);font-weight:700}
@@ -1242,7 +1243,7 @@ function renderNav(){
 function renderFooter(){
   $('#footer').innerHTML = `
     <div class="footer-inner">
-      <span><img class="footer-logo" src="${LOGO_DATA}" alt=""> <b>Yeşil Köprü</b> — Aracısız tarım pazaryeri demo prototipi. Veriler örnek amaçlıdır, tarayıcı oturumunda tutulur.</span>
+      <span><img class="footer-logo" src="${LOGO_DATA}" alt=""> <b>Yeşil Köprü</b> — aracısız tarım pazaryeri demosu. Veriler örnek; hepsi bu tarayıcıda tutuluyor.</span>
       <button onclick="clearDemoData()">Demo verilerini sıfırla</button>
     </div>`;
 }
@@ -1256,40 +1257,43 @@ function renderLanding(){
   <div class="container">
     <div class="hero">
       <div>
-        <span class="kicker">Aracısız Tarım Pazaryeri · Demo Prototip</span>
-        <h1>Tarladan sofraya <em>aracısız</em> köprü</h1>
+        <span class="kicker">aracısız tarım pazaryeri · demo</span>
+        <h1>Ürün tarladan çıkar, <em>doğrudan alıcıya</em> gider.</h1>
         <p class="lede">
-          Türkiye'de ürünler tarladan markete ulaşana kadar aracılar yüzünden
-          <strong>%300–600</strong> arasında fiyatlanıyor; meyve-sebzenin yaklaşık
-          <strong>%53'ü</strong> tüketiciye ulaşamadan israf oluyor.
-          <b>Yeşil Köprü</b>, üretici ile alıcıyı tek bir platformda doğrudan eşleştirir,
-          en uygun taşıyıcıyı otomatik önerir ve aradaki kaybı ortadan kaldırır.
+          Bir domates tarladan markete gidene kadar toptancı, komisyoncu ve perakendeci
+          el değiştiriyor; fiyatı bu yüzden <strong>%300–600</strong> artıyor. Üstelik
+          meyve-sebzenin yaklaşık <strong>%53'ü</strong> hiç satılmadan çöpe gidiyor.
+        </p>
+        <p class="lede">
+          Yeşil Köprü aradaki halkaları çıkarıyor: üretici ürününü kendi fiyatıyla listeliyor,
+          alıcı kendine en yakın ürünü görüyor, taşımayı o güzergâhtaki taşıyıcı üstleniyor.
+          Arada komisyon yok.
         </p>
         <div class="hero-ctas">
-          <button class="btn btn-primary btn-lg" onclick="openAuth('register')">Üretici veya Alıcı Olarak Katıl</button>
-          <button class="btn btn-ghost btn-lg" ${state.user?'disabled title="Zaten oturum açtınız — demo hesaplar oturumsuzken kullanılabilir"':''} onclick="openDemoPicker()">Demo hesabıyla dene</button>
+          <button class="btn btn-primary btn-lg" onclick="openAuth('register')">Üretici veya alıcı olarak katıl</button>
+          <button class="btn btn-ghost btn-lg" ${state.user?'disabled title="Zaten oturum açtınız — demo hesaplar oturumsuzken kullanılabilir"':''} onclick="openDemoPicker()">Demo hesapla gez</button>
         </div>
-        <p class="hero-note">Demo hesaplar: <span class="mono">ahmet@greenbridge.tr</span> (üretici) · <span class="mono">zeynep@greenbridge.tr</span> (alıcı) — şifre <span class="mono">123456</span></p>
+        <p class="hero-note">Demo hesaplar (sadece gezinmek için): <span class="mono">ahmet@greenbridge.tr</span> · <span class="mono">zeynep@greenbridge.tr</span> — şifre <span class="mono">123456</span></p>
         <div class="stat-pills">
-          <div class="stat-pill"><div class="num">%300–600</div><div class="lbl">aracı kaynaklı fiyat artışı</div></div>
-          <div class="stat-pill"><div class="num">%53</div><div class="lbl">tüketiciye ulaşmayan ürün</div></div>
-          <div class="stat-pill"><div class="num">0</div><div class="lbl">aracı — doğrudan eşleştirme</div></div>
+          <div class="stat-pill"><div class="num">%300–600</div><div class="lbl">aracıların eklediği fiyat</div></div>
+          <div class="stat-pill"><div class="num">%53</div><div class="lbl">satılmadan çöpe giden ürün</div></div>
+          <div class="stat-pill"><div class="num">0</div><div class="lbl">aracı</div></div>
         </div>
-        <p class="src-note">Rapor verileri; kaynak: proje araştırma raporu (2026).</p>
+        <p class="src-note">Rakamlar: proje araştırma raporu, 2026. Hal fiyatları için aşağıdaki tabloya bakın.</p>
       </div>
       <div class="illus-wrap">
         ${bridgeIllustration()}
-        <div class="illus-caption">Üretici kıyısından alıcı kıyısına, aracısız bir köprü.</div>
+        <div class="illus-caption">Bir kıyıda tarla, öteki kıyıda mutfak; arada sadece kamyon var.</div>
       </div>
     </div>
 
     <div class="how" id="nasil-calisir">
-      <h2>Nasıl çalışır?</h2>
+      <h2>Nasıl işliyor?</h2>
       <div class="how-grid">
-        <div class="card how-step"><div class="n">1</div><h3>Üretici arzını ekler</h3><p>Çiftçi ürününü miktar, fiyat, konum ve hasat tarihiyle saniyeler içinde sisteme işler.</p></div>
-        <div class="card how-step"><div class="n">2</div><h3>Alıcı arar</h3><p>Alıcı ürün ve konuma göre arar; sonuçlar kendi konumuna olan gerçek mesafeye göre sıralanır.</p></div>
-        <div class="card how-step"><div class="n">3</div><h3>Taşıyıcı önerilir</h3><p>Lojistik ağındaki güzergâh ve kapasitelere göre en uygun taşıyıcı sistemce otomatik seçilir.</p></div>
-        <div class="card how-step"><div class="n">4</div><h3>Onay ve tasarruf</h3><p>Maliyet dökümü ve aracılı zincire kıyasla tahmini tasarruf ekranda görünür; onayla, işlem tamam.</p></div>
+        <div class="how-step"><div class="n">01</div><h3>Üretici ilanı açıyor</h3><p>Ürünün adı, kilosu, kilosunun fiyatı, ili ve hasat tarihi. Bir ilan birkaç dakikada hazır.</p></div>
+        <div class="how-step"><div class="n">02</div><h3>Alıcı kendi iline bakıyor</h3><p>Ürün, il ya da üretici adıyla arama yapıyor; sonuçlar kendi iline kuş uçuşu mesafeye göre sıralanıyor.</p></div>
+        <div class="how-step"><div class="n">03</div><h3>Taşıyıcı kendiliğinden çıkıyor</h3><p>Lojistik ağındaki güzergâh ve kapasiteye göre en uygun araç öneriliyor; birebir hat yoksa en yakını gösteriliyor.</p></div>
+        <div class="how-step"><div class="n">04</div><h3>Onay, sonra yola</h3><p>Ürün bedeli, nakliye ve toplam aynı ekranda. Alıcı onaylamadan sipariş yüklemeye geçmiyor.</p></div>
       </div>
     </div>
 
@@ -1300,8 +1304,8 @@ function renderLanding(){
     </div>
 
     <div class="how" id="fiyat-karsilastirma">
-      <h2>Gerçek fiyatlarla karşılaştırma</h2>
-      <p class="how-sub">Aşağıdaki tablo, Eylül 2026 toptancı hal bültenlerindeki gerçek fiyatlarla platformdaki üretici arzlarını yan yana koyar. Yeşil Köprü sütunu, üreticinin tarladan istediği fiyat + tahmini nakliyedir — hal fiyatının çok altında, üretici içinse aracısız satıştan gelen daha adil bir gelir demektir.</p>
+      <h2>Hal fiyatıyla yan yana</h2>
+      <p class="how-sub">Aşağısı, Eylül 2026 hal bültenlerinden derlediğimiz toptan fiyatlar. Karşısındaki kolon aynı ürünün platformdaki fiyatı artı nakliyesi: hem alıcı daha ucuza alıyor, hem üreticiye kalan pay büyüyor.</p>
       <div class="card cmp-card">
         <table class="cmp-table">
           <thead><tr><th>Ürün</th><th>Hal fiyatı (toptan)</th><th>Yeşil Köprü (ürün + nakliye)</th><th>Fark</th></tr></thead>
@@ -1323,7 +1327,7 @@ function renderLanding(){
     </div>
 
     <div class="how" id="yontem">
-      <h2>Tasarruf hesabı nasıl yapılır?</h2>
+      <h2>Tasarrufu nasıl hesaplıyoruz?</h2>
       <div class="card method-card">
         <div class="m-row"><span class="m-n">1</span><div><b>Geleneksel zincirin maliyeti:</b> Ürün hal polisinde el değiştirdikçe toptancı, komisyoncu ve perakende katkısı eklenir. Raporumuz bu katkının <b>%300–600</b> bantında olduğunu gösteriyor; hesaplarımızda bandın orta değeri olan <b class="mono">+350%</b> (yani ×4,5) esas alınır: <span class="mono">Geleneksel fiyat = ürün bedeli × 4,5</span></div></div>
         <div class="m-row"><span class="m-n">2</span><div><b>Yeşil Köprü maliyeti:</b> <span class="mono">Ürün bedeli + nakliye</span>. Nakliye, lojistik ağındaki taşıyıcının birim ücreti × yük tonajıdır; arada komisyoncu katkısı yoktur.</div></div>
@@ -1333,7 +1337,7 @@ function renderLanding(){
     </div>
 
     <div class="how" id="is-modeli">
-      <h2>Sürdürülebilirlik: iş modeli</h2>
+      <h2>Bu iş nasıl ayakta kalır?</h2>
       <div class="biz-grid">
         <div class="card biz-card"><h3>Gelir modeli</h3><p>Tamamlanan her işlemde <b>%2–3 işlem komisyonu</b> + taşıyıcıdan <b>sefer başına küçük hizmet payı</b>. Üretici ve alıcı kayıt, arz yayınlama ve arama için hiçbir ücret ödemez — platform, değer yaratıldığında (işlem gerçekleştiğinde) kazanır.</p></div>
         <div class="card biz-card"><h3>Çiftçi benimsemesi</h3><p>Dijital okuryazarlığı düşük üreticiler için <b>SMS/telefonla arz girişi</b>, köy muhtarlıkları ve tarım kooperatifleriyle iş birliği, sahada <b>"tarla destek ekibi"</b> ziyaretleri planlanır. İlk yıl hedefi: tek ilde 50 üretici pilotu.</p></div>
@@ -1343,8 +1347,8 @@ function renderLanding(){
 
     <div class="impact-board" id="etki-panosu">
       <div class="ib-head">
-        <h2>Köprünün etkisi</h2>
-        <p>Platform kurulduğundan bu yana doğrudan eşleştirmelerle kazanılmayanlar — her eşleşme, çürüyüp çöpe gitmeyecek bir ürün demek. <span style="opacity:.75">Başlangıç değerleri demo tohumudur; her yeni eşleşmeyle canlı artar.</span></p>
+        <h2>Bugüne kadar ne değişti</h2>
+        <p>Her eşleşme, çöpe gitmeyecek bir ürün demek. Sayılar demo tohumuyla başlıyor; yeni bir eşleşme yaptığınızda yerinde artıyor. <span style="opacity:.75">Yani buradaki rakamlar, bu oturumda ne yaptığınızın kaydı.</span></p>
       </div>
       <div class="ib-grid">
         <div class="ib-card">
@@ -1369,10 +1373,10 @@ function renderLanding(){
 
     <div class="cta-band">
       <div>
-        <h2>Köprüyü birlikte kuralım.</h2>
-        <p>Üreticiseniz ürününüzü değeriyle satın; alıcıysanız tarladan taze ve daha ucuza alın. Kayıt olun, dakikalar içinde eşleşin.</p>
+        <h2>İsterseniz deneyin, isterseniz katılın.</h2>
+        <p>Kayıt iki dakika: ad, telefon, il ve rol. Üreticiyseniz ilk ilanı açın; alıcıysanız ilinizdeki ürünlere bir göz atın.</p>
       </div>
-      <button class="btn btn-copper btn-lg" onclick="openAuth('register')">Üretici veya Alıcı Olarak Katıl</button>
+      <button class="btn btn-copper btn-lg" onclick="openAuth('register')">Kayıt ol</button>
     </div>
   </div>`;
 }
