@@ -139,8 +139,9 @@
   }
   .avatar{
     width:30px;height:30px;border-radius:50%;background:var(--green-700);color:#fff;
-    display:grid;place-items:center;font-size:.72rem;font-weight:800;letter-spacing:.02em;
+    display:grid;place-items:center;font-size:.72rem;font-weight:800;letter-spacing:.02em;overflow:hidden;
   }
+  .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
   .user-chip .who{line-height:1.15}
   .user-chip .who b{font-size:.84rem;display:block}
   .role-badge{
@@ -320,6 +321,7 @@
 
   /* ---------- Profilim ---------- */
   .profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+  @media (max-width:760px){ .profile-grid{grid-template-columns:1fr} }
   .pf-card{padding:1.25rem 1.4rem}
   .pf-id{display:flex;align-items:center;gap:.85rem;margin-bottom:1rem}
   .pf-id .avatar{width:46px;height:46px;font-size:1rem}
@@ -403,9 +405,9 @@
   .panel-grid{display:grid;grid-template-columns:340px 1fr;gap:1.5rem;align-items:start}
   .form-card{padding:1.3rem;position:sticky;top:80px}
   .form-card h3{font-size:1.15rem;color:var(--green-900);margin-bottom:1rem}
-  .section-title{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1rem}
+  .section-title{display:flex;align-items:baseline;justify-content:space-between;gap:.4rem .8rem;flex-wrap:wrap;margin-bottom:1rem}
   .section-title h2{font-size:1.3rem;color:var(--green-900)}
-  .section-title .count{font-family:'Space Mono',monospace;font-size:.8rem;color:var(--muted)}
+  .section-title .count{font-family:'Space Mono',monospace;font-size:.8rem;color:var(--muted);margin-left:auto;text-align:right}
   .listings{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
   .listing-card{padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.55rem;position:relative;overflow:hidden}
   .listing-photo{margin:-1rem -1.1rem .55rem;height:134px;position:relative;background:var(--green-100)}
@@ -690,9 +692,24 @@
   .review-reply .k{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .review-reply p{font-size:.82rem;color:var(--ink)}
   .review-act{display:flex;justify-content:flex-end}
-  .review-list{display:grid;gap:.8rem;padding:.9rem 1rem 1rem}
-  .review-item{display:grid;gap:.4rem;border-bottom:1px solid var(--line);padding-bottom:.8rem;justify-items:start}
+  .review-list{display:grid;gap:.9rem;padding:.9rem 1rem 1rem}
+  .review-item{
+    display:grid;grid-template-columns:38px 1fr;gap:.7rem;align-items:start;
+    border-bottom:1px solid var(--line);padding-bottom:.9rem;
+  }
   .review-item:last-child{border-bottom:none;padding-bottom:0}
+  .review-ava{
+    width:38px;height:38px;border-radius:50%;background:var(--green-100);color:var(--green-900);
+    display:grid;place-items:center;font-family:'Space Mono',monospace;font-size:.72rem;font-weight:700;
+  }
+  .review-body{display:grid;gap:.3rem;min-width:0}
+  .review-top{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+  .review-top .who{font-size:.88rem;font-weight:700;color:var(--green-900)}
+  .review-top .when{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted)}
+  .review-top .review-stars{margin-left:auto}
+  .review-text.no-text{color:var(--muted);font-style:italic}
+  .review-item .review-reply{margin-top:.15rem}
+  .review-item .review-act{margin-top:.1rem}
   .review-quote{background:#fbf8ef;border:1px solid var(--line);border-radius:10px;padding:.7rem .85rem;font-size:.86rem;color:var(--ink);line-height:1.5}
   .rating-line{font-size:.78rem;color:var(--muted)}
   .rating-line b{color:var(--green-900);font-family:'Space Mono',monospace}
@@ -704,6 +721,7 @@
   }
   .rate-btn:hover{transform:translateY(-1px)}
   .rate-btn.on{color:#c98a2e}
+  .rate-hint{font-size:.76rem;color:var(--muted);margin-top:.15rem}
   .field textarea{
     width:100%;padding:.6rem .75rem;border:1.5px solid var(--line);border-radius:10px;
     background:#fff;font-size:.92rem;color:var(--ink);font-family:inherit;resize:vertical;
@@ -756,8 +774,9 @@
     position:relative;z-index:1;
     width:84px;height:84px;border-radius:50%;background:var(--green-100);color:var(--green-900);
     display:grid;place-items:center;font-family:'Space Mono',monospace;font-size:1.35rem;font-weight:700;
-    border:3px solid var(--card);margin-top:-44px;flex:none;
+    border:3px solid var(--card);margin-top:-44px;flex:none;overflow:hidden;
   }
+  .producer-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
   .producer-head{flex:1;min-width:200px}
   .producer-head h1{font-size:1.6rem;color:var(--green-900)}
   .producer-sub{font-size:.84rem;color:var(--muted);margin-top:.15rem}
@@ -775,6 +794,38 @@
   .pf-rating{display:flex;align-items:baseline;gap:.5rem;margin:.2rem 0 .6rem}
   .pf-rating b{font-family:'Space Mono',monospace;font-size:1.15rem;color:var(--green-900)}
   .pf-rating span{font-size:.78rem;color:var(--muted)}
+  /* Puan özeti: ortalama + yıldız dağılımı */
+  .rating-summary{
+    display:grid;grid-template-columns:auto 1fr;gap:1.3rem;align-items:center;
+    border:1px solid var(--line);border-radius:12px;background:#fbf8ef;
+    padding:.85rem 1rem;margin:.2rem 0 .9rem;
+  }
+  .rs-score{display:grid;justify-items:center;gap:.15rem;min-width:96px}
+  .rs-score b{font-family:'Space Mono',monospace;font-size:1.9rem;line-height:1;color:var(--green-900)}
+  .rs-score .star{color:#c98a2e;font-size:.9rem;letter-spacing:.06em}
+  .rs-score small{font-size:.7rem;color:var(--muted);text-align:center}
+  .rs-bars{display:grid;gap:.24rem}
+  .rs-bar{display:grid;grid-template-columns:1.6rem 1fr 1.6rem;align-items:center;gap:.55rem;font-size:.72rem;color:var(--muted)}
+  .rs-bar .track{height:7px;border-radius:999px;background:#e7e1cf;overflow:hidden}
+  .rs-bar .fill{display:block;height:100%;border-radius:999px;background:#c98a2e}
+  .rs-bar .n{font-family:'Space Mono',monospace;text-align:right}
+  @media (max-width:520px){ .rating-summary{grid-template-columns:1fr;gap:.75rem} .rs-score{justify-items:start} }
+  /* Profil fotoğrafı / kapak seçici */
+  .pf-photo-fields{display:flex;gap:1rem;flex-wrap:wrap;margin:.2rem 0 .3rem}
+  .pf-photo-fields>div{display:grid;gap:.3rem}
+  .pf-photo-label{font-size:.72rem;color:var(--muted)}
+  .pf-photo{
+    position:relative;border:1.5px dashed var(--line);border-radius:12px;background:#fbf8ef;
+    cursor:pointer;overflow:hidden;display:grid;place-items:center;text-align:center;color:var(--muted);
+    min-height:88px;transition:border-color .15s;
+  }
+  .pf-photo:hover{border-color:var(--green-600)}
+  .pf-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .pf-photo.round{width:88px;height:88px;border-radius:50%}
+  .pf-photo.round img{border-radius:50%}
+  .pf-photo.cover{width:220px;height:88px}
+  .pf-photo .photo-empty{padding:.4rem;font-size:.72rem}
+  @media (max-width:420px){ .pf-photo.cover{width:100%} }
   @media (max-width:860px){ .producer-contact{grid-template-columns:1fr 1fr} }
   @media (max-width:620px){
     .producer-avatar{width:68px;height:68px;font-size:1.1rem;margin-top:-34px;border-width:2px}
@@ -1097,6 +1148,7 @@ let state = {
   newArzPhoto:null,          // arz formunda seçilen fotoğraf (data URL)
   confirmDeleteId:null,
   profileEditing:false,      // Profilim: bilgi düzenleme modu
+  profileDraft:null,         // Profilim: fotoğraf/kapak görseli taslağı
   trackTab:'active',         // Sipariş Takip sekmeleri: active | history
   producerProfileId:null,    // herkese açık üretici profili
   reviewFilter:'all',        // üretici paneli değerlendirme filtresi: all | unanswered | low
@@ -1417,7 +1469,7 @@ function renderNav(){
     right = `
       <button class="nav-link notif-link" onclick="openNotifications()" title="Bildirimler" aria-label="Bildirimler${unread ? ', ' + unread + ' yeni' : ''}">Bildirimler${unread ? `<span class="notif-count">${unread}</span>` : ''}</button>
       <button class="user-chip" onclick="setView('profile')" title="Profilim — ${esc(u.email)}" aria-label="Profilim sayfasını aç">
-        <div class="avatar">${esc(initials(u.name))}</div>
+        <div class="avatar">${u.photo ? `<img src="${u.photo}" alt="">` : esc(initials(u.name))}</div>
         <div class="who">
           <b>${esc(u.name)}</b>
           <span class="role-badge ${roleCls}">${roleTxt} · ${esc(u.province)}</span>
@@ -2322,9 +2374,10 @@ function openReviewForm(no, kind){
         <div class="modal-body">
           <div class="field">
             <label>Puanınız</label>
-            <div class="rate-row" id="rv-stars" role="radiogroup" aria-label="Üreticiye verdiğiniz puan">
+            <div class="rate-row" id="rv-stars" role="radiogroup" aria-label="${isCarrier ? 'Taşıyıcıya' : 'Üreticiye'} verdiğiniz puan">
               ${[1,2,3,4,5].map(n=>`<button type="button" class="rate-btn" data-v="${n}" role="radio" aria-checked="false" aria-label="${n} yıldız" onclick="setReviewRating(${n})">★</button>`).join('')}
             </div>
+            <div class="rate-hint" id="rv-hint" aria-live="polite">Bir puan seçin</div>
             <div class="err" id="rv-err" role="alert" hidden></div>
           </div>
           <div class="field">
@@ -2353,6 +2406,11 @@ function setReviewRating(n){
       b.classList.toggle('on', v<=n);
       b.setAttribute('aria-checked', String(v===n));
     });
+  }
+  const hint = $('#rv-hint');
+  if(hint){
+    const words = ['', 'Çok kötü', 'Kötü', 'Orta', 'İyi', 'Mükemmel'];
+    hint.textContent = `${n} / 5 · ${words[n]}`;
   }
   const err = $('#rv-err');
   if(err){ err.hidden = true; err.textContent = ''; }
@@ -2623,13 +2681,43 @@ function reviewItemHtml(r, opts){
   const name = r.buyerName || r.reviewerName || 'Alıcı';
   return `
   <div class="review-item">
-    <div class="review-head">
-      <span class="review-stars" aria-label="${r.rating} / 5">${ratingStars(r.rating)}</span>
-      <span class="review-by">${esc(name)} · ${fmtDate(r.createdAt)}</span>
+    <div class="review-ava" aria-hidden="true">${esc(initials(name))}</div>
+    <div class="review-body">
+      <div class="review-top">
+        <span class="who">${esc(name)}</span>
+        <span class="when">${fmtDate(r.createdAt)}</span>
+        <span class="review-stars" aria-label="${r.rating} / 5">${ratingStars(r.rating)}</span>
+      </div>
+      ${r.text
+        ? `<p class="review-text">${esc(r.text)}</p>`
+        : `<p class="review-text no-text">Yorum yazılmadı.</p>`}
+      ${r.reply ? `<div class="review-reply"><span class="k">${esc(o.replyLabel || 'Yanıt')}</span><p>${esc(r.reply.text)}</p></div>` : ''}
+      ${o.replyBtn && !r.reply ? `<div class="review-act"><button class="btn btn-ghost btn-sm" onclick="openReviewReply('${r.id}')">Yanıtla</button></div>` : ''}
     </div>
-    ${r.text ? `<p class="review-text">${esc(r.text)}</p>` : ''}
-    ${r.reply ? `<div class="review-reply"><span class="k">${esc(o.replyLabel || 'Yanıt')}</span><p>${esc(r.reply.text)}</p></div>` : ''}
-    ${o.replyBtn && !r.reply ? `<button class="btn btn-ghost btn-sm" onclick="openReviewReply('${r.id}')">Yanıtla</button>` : ''}
+  </div>`;
+}
+
+/* Puan özeti: büyük ortalama + 5→1 yıldız dağılımı */
+function ratingSummary(rs){
+  if(!rs || !rs.length) return '';
+  const avg = rs.reduce((s,r)=>s+r.rating,0)/rs.length;
+  const counts = [5,4,3,2,1].map(n=>({ n, c: rs.filter(r=>r.rating===n).length }));
+  const max = Math.max.apply(null, counts.map(x=>x.c)) || 1;
+  return `
+  <div class="rating-summary">
+    <div class="rs-score">
+      <b>${fmtRating(avg)}</b>
+      <span class="star" aria-hidden="true">${ratingStars(Math.round(avg))}</span>
+      <small>${rs.length} değerlendirme</small>
+    </div>
+    <div class="rs-bars" role="img" aria-label="Puan dağılımı: ${counts.map(c=>`${c.n} yıldız ${c.c}`).join(', ')}">
+      ${counts.map(c=>`
+      <div class="rs-bar">
+        <span>${c.n}★</span>
+        <span class="track"><span class="fill" style="width:${Math.round(c.c/max*100)}%"></span></span>
+        <span class="n">${c.c}</span>
+      </div>`).join('')}
+    </div>
   </div>`;
 }
 
@@ -2643,18 +2731,18 @@ function renderProducerProfile(){
   const rating = producerRating(p.id);
   const reviews = reviewsForProducer(p.id).slice().sort((a,b)=> b.createdAt.localeCompare(a.createdAt));
   const distance = state.user ? distanceBetween(state.user.province, p.province) : null;
-  const bannerPhoto = (arzlar.find(a=>a.photo) || {}).photo;
+  const bannerPhoto = p.banner || (arzlar.find(a=>a.photo) || {}).photo;
   const isSelf = state.user && state.user.id===p.id;
   return `
   <div class="container">
     <button class="btn btn-ghost btn-sm back-link" onclick="backFromProfile()">← Geri</button>
 
     <div class="card producer-hero">
-      <div class="producer-banner"${bannerPhoto ? ` style="background-image:linear-gradient(120deg,rgba(29,53,36,.82),rgba(47,107,58,.72)),url('${bannerPhoto}')"` : ''}>
+      <div class="producer-banner"${bannerPhoto ? ` style="background-image:linear-gradient(120deg,${p.banner ? 'rgba(20,35,24,.42),rgba(47,107,58,.22)' : 'rgba(29,53,36,.82),rgba(47,107,58,.72)'}),url('${bannerPhoto}')"` : ''}>
         <span class="banner-tag">Üretici profili</span>
       </div>
       <div class="producer-id">
-        <div class="producer-avatar" aria-hidden="true">${esc(initials(p.name))}</div>
+        <div class="producer-avatar" aria-hidden="true">${p.photo ? `<img src="${p.photo}" alt="">` : esc(initials(p.name))}</div>
         <div class="producer-head">
           <h1>${esc(p.name)}</h1>
           <div class="producer-sub">${esc(p.province)}${distance!=null ? ` · size ≈ ${fmtNum(distance)} km` : ''} · ${arzlar.length} aktif ilan</div>
@@ -2691,8 +2779,8 @@ function renderProducerProfile(){
       <span class="count">${rating ? `★ ${fmtRating(rating.avg)} · ${rating.n} değerlendirme` : 'henüz yok'}</span>
     </div>
     ${reviews.length
-      ? `<div class="card review-list">${reviews.map(r=>reviewItemHtml(r, { replyLabel: p.name + ' yanıtladı' })).join('')}</div>`
-      : `<div class="empty"><div class="big">☆</div>Bu üretici henüz değerlendirilmedi.</div>`}
+      ? `${ratingSummary(reviews)}<div class="card review-list">${reviews.map(r=>reviewItemHtml(r, { replyLabel: p.name + ' yanıtladı' })).join('')}</div>`
+      : `<div class="empty"><div class="big">☆</div>Bu üretici henüz değerlendirilmedi — ilk puanı siz verin.</div>`}
   </div>`;
 }
 
@@ -2799,7 +2887,7 @@ function renderProfile(){
     <div class="profile-grid">
       <div class="card pf-card">
         <div class="pf-id">
-          <div class="avatar">${esc(initials(u.name))}</div>
+          <div class="avatar">${u.photo ? `<img src="${u.photo}" alt="">` : esc(initials(u.name))}</div>
           <div>
             <b>${esc(u.name)}</b>
             <span class="role-badge ${roleCls}">${roleTxt} · ${esc(u.province)}</span>
@@ -2870,7 +2958,7 @@ function profileRatingCard(u){
           ? (rating ? `★ ${fmtRating(rating.avg)} · ${rating.n} değerlendirme` : 'henüz puan yok')
           : `${written.length} üretici · ${carrierWritten.length} taşıyıcı değerlendirmesi`}</span>
       </div>
-      ${isProducer && rating ? `<div class="pf-rating"><span class="review-stars" aria-label="${fmtRating(rating.avg)} / 5">${ratingStars(Math.round(rating.avg))}</span><b>${fmtRating(rating.avg)}</b><span>/ 5 · ${rating.n} değerlendirme</span></div>` : ''}
+      ${isProducer && received.length ? ratingSummary(received) : ''}
       ${list.length
         ? `<div class="review-list" style="padding-left:0;padding-right:0">${list.map(r=>reviewItemHtml(r, {replyLabel:'Yanıtınız', replyBtn: isProducer})).join('')}</div>`
         : `<p class="pf-note">${isProducer
@@ -2886,6 +2974,28 @@ function profileEditForm(u){
   return `
   <form class="pf-edit" onsubmit="return saveProfile(event)" novalidate>
     <div class="section-title" style="margin-bottom:.6rem"><h2>Profili Düzenle</h2></div>
+    <div class="field">
+      <label>Görseller</label>
+      <div class="pf-photo-fields">
+        <div>
+          <span class="pf-photo-label">Profil fotoğrafı</span>
+          <div class="pf-photo round" id="pf-photo-pick" role="button" tabindex="0" aria-label="Profil fotoğrafı seç"
+               onclick="$('#pf-photo').click()"
+               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();$('#pf-photo').click();}"></div>
+        </div>
+        ${u.role==='producer' ? `<div>
+          <span class="pf-photo-label">Kapak görseli · üretici profilinizde görünür</span>
+          <div class="pf-photo cover" id="pf-banner-pick" role="button" tabindex="0" aria-label="Kapak görseli seç"
+               onclick="$('#pf-banner').click()"
+               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();$('#pf-banner').click();}"></div>
+        </div>` : ''}
+      </div>
+      <input id="pf-photo" type="file" accept="image/*" class="sr-only"
+             onchange="handleProfilePhoto('photo',this)">
+      ${u.role==='producer' ? `<input id="pf-banner" type="file" accept="image/*" class="sr-only"
+             onchange="handleProfilePhoto('banner',this)">` : ''}
+      <div class="hint">JPG / PNG · en fazla ${PHOTO_MAX_MB} MB. Fotoğraf eklemezseniz baş harfleriniz gösterilir.</div>
+    </div>
     <div class="field">
       <div class="field-top">
         <label for="pf-name">Ad Soyad</label>
@@ -2926,9 +3036,68 @@ function startProfileEdit(){
 }
 function beginProfileEdit(){
   clearFieldErrors();
+  state.profileDraft = { photo: state.user.photo || null, banner: state.user.banner || null };
   state.profileEditing = true;
   render();
+  renderProfilePhotoPicks();
   const el = $('#pf-name'); if(el) el.focus();
+}
+
+/* Profil fotoğrafı ve kapak görseli: seçim, kırpma, önizleme */
+function renderProfilePhotoPicks(){
+  const d = state.profileDraft || {};
+  const pp = $('#pf-photo-pick');
+  if(pp){
+    pp.innerHTML = d.photo
+      ? `<img src="${d.photo}" alt="Profil fotoğrafı önizleme"><button type="button" class="photo-del" onclick="event.stopPropagation();clearProfilePhoto('photo')" aria-label="Profil fotoğrafını kaldır">×</button>`
+      : `<div class="photo-empty"><span class="plus">+</span>Fotoğraf ekle</div>`;
+  }
+  const bp = $('#pf-banner-pick');
+  if(bp){
+    bp.innerHTML = d.banner
+      ? `<img src="${d.banner}" alt="Kapak görseli önizleme"><button type="button" class="photo-del" onclick="event.stopPropagation();clearProfilePhoto('banner')" aria-label="Kapak görselini kaldır">×</button>`
+      : `<div class="photo-empty"><span class="plus">+</span>Kapak görseli ekle</div>`;
+  }
+}
+function handleProfilePhoto(kind, input){
+  const file = input.files && input.files[0];
+  input.value = '';               // aynı dosya tekrar seçilebilsin
+  if(!file) return;
+  if(!file.type.startsWith('image/')){ showToast('Lütfen bir görsel dosyası seçin.'); return; }
+  if(file.size > PHOTO_MAX_MB*1024*1024){ showToast(`Görsel en fazla ${PHOTO_MAX_MB} MB olabilir.`); return; }
+  state.profileDraft = state.profileDraft || { photo:null, banner:null };
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const cv = document.createElement('canvas');
+      const ctx = cv.getContext('2d');
+      if(kind==='photo'){
+        // Kare kırpma: yüzün ortası kalsın
+        const size = Math.min(img.width, img.height);
+        const out = Math.min(320, size);
+        cv.width = out; cv.height = out;
+        ctx.drawImage(img, (img.width-size)/2, (img.height-size)/2, size, size, 0, 0, out, out);
+      }else{
+        // Kapak: 3,2:1 oranında, ortadan kırpılmış 1200 px genişlik
+        const ratio = 3.2;
+        const cw = img.width/img.height > ratio ? img.height*ratio : img.width;
+        const ch = cw/ratio;
+        cv.width = 1200; cv.height = Math.round(1200/ratio);
+        ctx.drawImage(img, (img.width-cw)/2, (img.height-ch)/2, cw, ch, 0, 0, cv.width, cv.height);
+      }
+      state.profileDraft[kind] = cv.toDataURL('image/jpeg', 0.82);
+      renderProfilePhotoPicks();
+      showToast(`${kind==='photo' ? 'Profil fotoğrafı' : 'Kapak görseli'} eklendi — kaydetmeyi unutmayın.`);
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function clearProfilePhoto(kind){
+  if(!state.profileDraft) return;
+  state.profileDraft[kind] = null;
+  renderProfilePhotoPicks();
 }
 /* Düzenlemeye girmeden önce mevcut şifre sorulur (demo hesaplar zaten düzenleyemez) */
 function askProfilePassword(){
@@ -2989,10 +3158,13 @@ function profileDraftDirty(){
   const nameEl = $('#pf-name'), phoneEl = $('#pf-phone'), provEl = $('#pf-province');
   if(!nameEl || !phoneEl || !provEl) return false;
   const u = state.user;
+  const d = state.profileDraft || {};
   const origPhone = String(u.phone||'').replace(/\D/g,'').replace(/^90/,'');
   return nameEl.value.trim() !== String(u.name||'').trim()
       || phoneEl.value.replace(/\D/g,'') !== origPhone
-      || provEl.value !== u.province;
+      || provEl.value !== u.province
+      || (d.photo||null) !== (u.photo||null)
+      || (d.banner||null) !== (u.banner||null);
 }
 let _profileExitNext = null;
 /* Düzenlemeden çıkış: değişiklik varsa "kaydet?" diye sorar, sonra istenen yere gider */
@@ -3015,6 +3187,7 @@ function guardProfileExit(next){
 function exitProfileEdit(){
   const next = _profileExitNext; _profileExitNext = null;
   state.profileEditing = false;
+  state.profileDraft = null;
   clearFieldErrors();
   render();
   if(next) next();
@@ -3033,6 +3206,10 @@ function saveProfile(e){
   u.name = name;
   u.phone = '+90 ' + phoneDigits.replace(/(\d{3})(\d{3})(\d{2})(\d{2})/,'$1 $2 $3 $4');
   u.province = province;
+  const draft = state.profileDraft || {};
+  if('photo' in draft) u.photo = draft.photo || null;
+  if('banner' in draft) u.banner = draft.banner || null;
+  state.profileDraft = null;
   /* Görünürlük tutarlılığı: ilan ve sipariş kartlarındaki ad da güncellenir */
   state.arzlar.forEach(a=>{ if(a.ownerId===u.id) a.ownerName = name; });
   state.orders.forEach(o=>{
