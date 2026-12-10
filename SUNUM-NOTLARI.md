@@ -31,8 +31,8 @@ Bu dosya, 6 dakikalık demo sunumu, muhtemel jüri soruları, **veri kaynakças�
 | 1:35–2:00 | **Güven şeridi** + "Köprünün etkisi" panosu | "Üretici ve taşıyıcı ortalama puanları burada. Sayaçlar süslü değil: her tamamlanan işlemle artıyor. Pilot hedefi 60 ton." |
 | 2:00–2:40 | Demo hesapla **Alıcı (Zeynep)** girişi → panel turu | "Kategori, il, sıralama ve canlı arama; tazelik rozetleri, gerçek mesafeye göre sıralama. Demo hesapta işlem kapalı, o yüzden kendi hesabıma geçiyorum." |
 | 2:40–3:15 | Gerçek alıcı hesabıyla **Eşleştir** → miktarı düşür | "Tüm arzı almak zorunda değil; kalan miktar ilanda kalır. Ürün + nakliye, tasarruf ve formül aynı ekranda." |
-| 3:15–3:50 | **Alım-Satımı Onayla** → Sipariş Takibi → **Onay Bekliyor** | "Sipariş doğrudan yola çıkmıyor: önce alıcı onaylıyor. Yola çıkmadan önce iki taraf da iptal edebiliyor; iptaller ayrı sekmede duruyor." |
-| 3:50–4:30 | Üretici sekmesi → **Yüklemeye Başla** → **Yola Çıkar**; alıcı → **Teslim Aldım** | "Durum akışı dört adım: Eşleştirildi → Yükleniyor → Yolda → Teslim Edildi. Her adımı doğru taraf ilerletiyor; 'sıra sizde' notu bunu gösteriyor." |
+| 3:15–3:50 | **Alım-Satımı Onayla** → Sipariş Takibi → **Onay Bekliyor** → **Siparişi Onayla** | "Sipariş doğrudan yola çıkmıyor: önce alıcı onaylıyor. Yola çıkmadan önce iki taraf da iptal edebiliyor; iptaller ayrı sekmede duruyor. Onaydan sonra demo otomasyonu devreye giriyor: sipariş 30 saniye içinde kendiliğinden teslim ediliyor, sayaç kartın üstünde." |
+| 3:50–4:30 | Sipariş kartını izle (otomatik) | "Durum akışı dört adım: Eşleştirildi → Yükleniyor → Yolda → Teslim Edildi. Adımları normalde doğru taraf ilerletiyor; sunum için otomasyon açık, 25 saniyede teslim edildi. İsterseniz düğmelerle elle de ilerletilebilir." |
 | 4:30–5:10 | **Puan ve yorum** formu → gönder → yorum kartı | "Teslimat bitmeden puan verilemiyor: yorumlar doğrulanmış teslimattan geliyor. Yıldızı seçince etiket canlı yazıyor. Üretici her yoruma bir kez yanıt verebiliyor; yanıt yorumun altında girintili duruyor." |
 | 5:10–5:35 | **Herkese açık üretici profili** | "Bunu giriş yapmadan da açabilirsiniz: kapak, profil fotoğrafı, ortalama puan, yıldız dağılımı ve yorumlar. Alıcı, üreticiye güvenip güvenmeyeceğine buradan karar veriyor." |
 | 5:35–6:00 | Kapanış | Kapanış cümlesi (aşağıda) |
@@ -79,7 +79,10 @@ Bu dosya, 6 dakikalık demo sunumu, muhtemel jüri soruları, **veri kaynakças�
 12. **"Gelir modeliniz sürdürülebilir mi?"**
     Tamamlanan işlemden %2–3 komisyon + taşıyıcıdan sefer başına küçük hizmet payı. Kayıt, arz yayınlama ve arama ücretsiz — platform yalnızca değer oluştuğunda kazanıyor.
 
-13. **"Neden bu iller / bu ürünler?"**
+13. **"Siparişler kendiliğinden mi ilerliyor?"**
+    Sunum için açtığımız bir demo otomasyonu: alıcı onayından sonra 0–25 saniye arasında Yükleniyor, Yolda ve Teslim Edildi adımları kendiliğinden yazılır. Normalde her adımı ilgili taraf düğmeyle ilerletir (üretici yükler ve yola çıkarır, alıcı teslimi onaylar). Otomasyon yalnızca onaylanmış siparişte çalışır; iptal edilen siparişte durur ve kayıt geçmişinde "demo otomasyonu" notuyla görünür.
+
+14. **"Neden bu iller / bu ürünler?"**
     Marmara–Akdeniz hattı Türkiye'nin en yoğun taze sebze-meyve koridoru; 20 il ve 20 ürün demo verisi bu koridordan seçildi. Pilot için tek il + 5 ürün yeterli.
 
 ---
@@ -167,4 +170,5 @@ Tam liste, bağlantılar ve uyarılar: [KAYNAKCA.md](./KAYNAKCA.md). Son kontrol
 - **İnternet yok:** `yesil-kopru.html` dosyasını çift tıklayın; logo gömülü, uygulama tamamen yerel çalışır (yalnızca yazı tipleri sistem fontuna düşer).
 - **Bir akış tıkanırsa:** footer → "Demo verilerini sıfırla" ile temiz duruma dönün, kaldığınız yerden devam edin.
 - **Süre kısalırsa:** 0:00–1:35 (problem + doğrulama) ve 3:50–5:35 (sipariş akışı + değerlendirme) bölümlerini gösterin; filtre turunu anlatıp geçin.
-- **Puan formu açılmazsa:** siparişin "Teslim Edildi" olduğundan emin olun; puan yalnızca teslim edilmiş siparişte açılır.
+- **Puan formu açılmazsa:** siparişin "Teslim Edildi" olduğundan emin olun; puan yalnızca teslim edilmiş siparişte açılır. Onaydan sonra 30 saniye bekleyin ya da sekmeye geri dönün — otomasyon sekmeye dönüşte hemen yakalar.
+- **Otomasyon beklemeden ilerlesin:** sipariş kartındaki düğmelerle adımları elle de ilerletebilirsiniz; otomasyon kalan adımı yine tamamlar.

@@ -525,6 +525,7 @@
   }
   .track-head .no{font-family:'Space Mono',monospace;font-weight:700;color:var(--green-900);font-size:.9rem}
   .track-head .date{font-size:.74rem;color:var(--muted);margin-left:.5rem}
+  .auto-eta{font-family:'Space Mono',monospace;font-size:.68rem;font-weight:700;color:var(--green-700);background:#eef4e6;border:1px solid var(--line);border-radius:999px;padding:.22rem .6rem;margin-right:auto}
   .track-body{padding:1rem 1.1rem;display:grid;grid-template-columns:1.6fr 1fr;gap:1.1rem}
   .track-progress{display:grid;gap:.9rem;align-content:start}
   .track-meta{border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem;background:#fbf8ef;display:grid;gap:.4rem;align-content:start;font-size:.8rem}
@@ -2085,6 +2086,63 @@ function searchArzlar(){
   in_transit: { by:'buyer',    next:'delivered',  label:'Teslim Aldım', note:'Ürün teslim edildi, sipariş tamamlandı' },
 };
 
+/* Demo hızlandırma: onaylanan sipariş 30 saniye içinde kendiliğinden tamamlanır.
+   Amaç: sunumda beklemeden teslim ve değerlendirme adımını gösterebilmek. */
+const AUTO_COMPLETE_MS = 30000;
+const AUTO_STEPS = [
+  { at: 0,     status:'loading',    note:'Üretici yüklemeye başladı (demo otomasyonu)' },
+  { at: 12000, status:'in_transit', note:'Yükleme tamamlandı, sipariş yola çıktı (demo otomasyonu)' },
+  { at: 25000, status:'delivered',  note:'Ürün teslim edildi, sipariş tamamlandı (demo otomasyonu)' },
+];
+
+/* Otomasyon adımını uygular; elle ilerletilen siparişte de kalan adımları tamamlar */
+function autoTick(){
+  let changed = false, deliveredNo = '';
+  const now = Date.now();
+  state.orders.forEach(o=>{
+    if(!o.autoFrom) return;
+    if(o.status==='delivered' || o.status==='cancelled'){ delete o.autoFrom; return; }
+    if(o.status==='created' && !o.confirmed) return;
+    const elapsed = now - o.autoFrom;
+    if(elapsed < 0) return;
+    const cur = ORDER_STAGES.indexOf(o.status);
+    AUTO_STEPS.forEach(s=>{
+      const idx = ORDER_STAGES.indexOf(s.status);
+      if(elapsed >= s.at && idx > cur){
+        o.status = s.status;
+        o.events.push({ key:s.status, at:localISO(), note:s.note });
+        changed = true;
+        if(s.status==='delivered') deliveredNo = o.no;
+      }
+    });
+    if(o.status==='delivered') delete o.autoFrom;
+  });
+  if(changed){
+    /* Otomatik teslimde sipariş Tamamlananlar sekmesine geçer: değerlendirme düğmesi görünür kalsın */
+    if(deliveredNo && state.view==='orders') state.trackTab = 'history';
+    persist(); render();
+    if(deliveredNo) showToast(`${deliveredNo} teslim edildi — değerlendirme açıldı.`);
+  }
+  updateAutoCountdowns();
+}
+
+/* Sipariş kartındaki geri sayım metni */
+function autoEtaText(o){
+  if(!o || !o.autoFrom) return '';
+  const left = Math.max(0, Math.ceil((o.autoFrom + AUTO_COMPLETE_MS - Date.now())/1000));
+  return left > 0 ? `Demo: ${left} sn içinde tamamlanır` : 'Demo: tamamlanıyor…';
+}
+
+/* Sipariş kartındaki geri sayım: sayfa yeniden çizilmeden güncellenir */
+function updateAutoCountdowns(){
+  document.querySelectorAll('[data-auto-order]').forEach(el=>{
+    const o = state.orders.find(x=>x.no===el.dataset.autoOrder);
+    if(!o || !o.autoFrom){ el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    el.textContent = autoEtaText(o);
+  });
+}
+
 function myOrdersFor(u){
   return state.orders.filter(o=>o.producerId===u.id || o.buyerId===u.id);
 }
@@ -2125,7 +2183,7 @@ function renderOrders(){
         <h2 id="approval-title">Sipariş Onayı</h2>
         <span class="count">${pending.length} sipariş onay bekliyor</span>
       </div>
-      <p class="pf-note">Eşleşen siparişin bedeli ödeme havuzunda tutulur. <b>Alıcı onaylayınca</b> üretici yüklemeye başlayabilir; vazgeçerseniz sipariş iptal edilir.</p>
+      <p class="pf-note">Eşleşen siparişin bedeli ödeme havuzunda tutulur. <b>Alıcı onaylayınca</b> üretici yüklemeye başlayabilir; vazgeçerseniz sipariş iptal edilir. <b>Demo otomasyonu:</b> onaydan sonra sipariş 30 saniye içinde kendiliğinden teslim edilir — böylece değerlendirme adımı hemen gösterilebilir.</p>
       <div class="track-list">${pending.map(orderTrackCard).join('')}</div>
     </section>` : ''}
 
@@ -2205,7 +2263,7 @@ function orderTrackCard(o){
       <span class="who">Sipariş iptal edildi — işlem akışı durduruldu.</span>
     </div>` : action ? `
     <div class="track-actions">
-      <span class="who">${canAct
+      ${o.autoFrom ? `<span class="auto-eta" data-auto-order="${o.no}" aria-live="off">${autoEtaText(o)}</span>` : ''}<span class="who">${canAct
         ? (action.by==='producer' ? 'Sıra sizde — üretici olarak yüklemeyi tamamladıysanız:' : 'Sıra sizde — ürün size ulaştıysa:')
         : (action.by==='producer' ? `Bu adımı üretici (${esc(o.producerName)}) gerçekleştirir.` : `Bu adımı alıcı (${esc(o.buyerName)}) gerçekleştirir.`)}</span>
       ${canAct ? `<button class="btn btn-primary btn-sm" onclick="advanceOrder('${o.no}')">${action.label}</button>` : ''}
@@ -2526,6 +2584,7 @@ function advanceOrder(no){
   if(!allowed){ showToast('Bu adımı yalnızca siparişin ilgili tarafı gerçekleştirebilir.'); return; }
   const today = new Date().toISOString().slice(0,10);
   o.status = action.next;
+  if(o.status==='delivered') delete o.autoFrom;   // otomasyon bitti
   o.events.push({ key:action.next, at:today, note:action.note });
   persist();
   render();
@@ -2541,6 +2600,7 @@ function confirmOrder(no){
   if(o.status!=='created' || o.confirmed) return;
   if(o.buyerId!==u.id){ showToast('Siparişi yalnızca alıcı onaylayabilir.'); return; }
   o.confirmed = true;
+  o.autoFrom = Date.now();   // demo otomasyonu: 30 sn içinde tamamlanır
   o.events.push({ key:'created', at:localISO(), note:'Sipariş alıcı tarafından onaylandı · üretici yüklemeye başlayabilir' });
   persist();
   render();
@@ -2572,6 +2632,7 @@ function cancelOrder(no){
   if(o.status!=='created' && o.status!=='loading') return;
   if(o.buyerId!==u.id && o.producerId!==u.id) return;
   o.status = 'cancelled';
+  delete o.autoFrom;   // iptal edilen sipariş otomatik ilerlemez
   o.events.push({ key:'cancelled', at:localISO(), note:`Sipariş ${o.buyerId===u.id?'alıcı':'üretici'} tarafından iptal edildi` });
   persist();
   render();
@@ -4107,6 +4168,12 @@ document.addEventListener('keydown', e=>{
     else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
   }
 });
+
+/* Demo otomasyonu: her saniye onaylı siparişleri kontrol eder.
+   Sekme arka plandayken tarayıcı zamanlayıcıları yavaşlatır; sekmeye dönüşte hemen yakalanır. */
+setInterval(autoTick, 1000);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) autoTick(); });
+window.addEventListener('focus', autoTick);
 
 /* ------------------------------ Başlat -------------------------------- */
 render();
