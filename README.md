@@ -20,7 +20,7 @@
 - **Profil fotoğrafı ve kapak yükleme** — Profilim düzenleme ekranında dosya seçilir, önizlenir, × ile kaldırılır. Fotoğraf 320 px kareye, kapak 1200×375'e kırpılıp JPEG (%82) olarak saklanır; üst sınır **5 MB**. Kapak, üretici profilinde hafif degradeyle banner olur. Kaydedilmemiş fotoğraf/kapak değişikliği de "Değişiklikleri kaydet?" uyarısını tetikler.
 - **Bildirimler ve panel filtreleri** — panelde okunmamış bildirim sayacı; sipariş ve ilan listelerinde hızlı filtreler; "sıra sizde" yönlendirmesi hangi adımın kimde olduğunu söyler.
 - **Ana sayfa güven şeridi** — üretici ortalama puanı, taşıyıcı ortalama puanı ve yayınlanmış değerlendirme sayısı tek bakışta.
-- **Demo otomasyonu (20 saniye)** — alıcı siparişi onayladıktan sonra sipariş kendiliğinden ilerler: hemen **Yükleniyor**, 8. saniyede **Yolda**, 16. saniyede **Teslim Edildi**. Böylece sunumda beklemeden değerlendirme adımı gösterilir. Kartta geri sayım görünür ("Demo: 19 sn içinde tamamlanır"); adımlar daha önce manuel düğmelerle de ilerletilebilir.
+- **Demo otomasyonu (20 saniye)** — alıcı siparişi onayladıktan sonra sipariş kendiliğinden ilerler: hemen **Yükleniyor**, 8. saniyede **Yolda**, 16. saniyede **Teslim Edildi**. Adımlar manuel düğmelerle de ilerletilebilir.
 - **Veri kaynakçası** — [KAYNAKCA.md](./KAYNAKCA.md): hangi sayı gerçek, hangisi demo, hangisi varsayım.
 - **Sunum güvenliği** — footer'daki "Demo verilerini sıfırla" artık onay ister; yanlış tıkla demo verisi silinmez. Yazı tipleri (Fraunces, Manrope, Space Mono) woff2 olarak dosyaya gömüldü: internet olmadan da tasarım aynı kalır.
 
@@ -138,7 +138,7 @@ Her adımda butonu gören taraf (üretici ya da alıcı) durumu ilerletir; karş
 
 ## Etki Panosu ve Yol Haritası
 
-Ana sayfadaki **"Köprünün etkisi"** panosu, platformun yaşam boyu metriklerini (ton bazında güvenle yola çıkan ürün, aracıya ödenmeyen pay, eşleşme sayısı) animasyonlu sayaçlarla gösterir; her yeni eşleşme sayaçları canlı artırır. Pilot hedefi (2027, 60 ton) için ilerleme çubuğu ve 2027 → 2029 arası yol haritası da aynı bantta yer alır. Hemen üstündeki **güven şeridi** üretici ve taşıyıcı ortalama puanlarını, yayınlanmış değerlendirme sayısını gösterir.
+Ana sayfadaki **"Köprünün etkisi"** panosu, platformun yaşam boyu metriklerini (ton bazında güvenle yola çıkan ürün, aracıya ödenmeyen pay, eşleşme sayısı) animasyonlu sayaçlarla gösterir; her yeni eşleşme sayaçları canlı artırır. Hemen üstündeki **güven şeridi** üretici ve taşıyıcı ortalama puanlarını, yayınlanmış değerlendirme sayısını gösterir.
 
 ## Çalıştırma
 

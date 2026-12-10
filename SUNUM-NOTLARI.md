@@ -28,10 +28,10 @@ Bu dosya, 6 dakikalık demo sunumu, muhtemel jüri soruları, **veri kaynakças�
 | 0:00–0:35 | Ana sayfa | "Ürün tarladan markete gelene kadar aracılar yüzünden %300–600 fiyatlanıyor, meyve-sebzenin %53'ü israf oluyor. Yeşil Köprü bu zinciri tek doğrudan eşleştirmeye indiriyor." |
 | 0:35–1:10 | "Hal fiyatıyla yan yana" tablosu | "Bu rakamlar bizim varsayımımız değil: Eylül 2026 hal bültenlerinden derledik. Domates halde ₺30, platformda ürün + nakliye ₺19,17 — %36 daha düşük." |
 | 1:10–1:35 | "Tasarruf nasıl hesaplanıyor?" bölümü | "Formül ekranda: geleneksel fiyat = ürün bedeli × 4,5. Bu, TZOB bültenlerindeki %300–600 bandının **orta** değeri; yani gösterdiğimiz tasarruf alt sınır." |
-| 1:35–2:00 | **Güven şeridi** + "Köprünün etkisi" panosu | "Üretici ve taşıyıcı ortalama puanları burada. Sayaçlar süslü değil: her tamamlanan işlemle artıyor. Pilot hedefi 60 ton." |
+| 1:35–2:00 | **Güven şeridi** + "Köprünün etkisi" panosu | "Üretici ve taşıyıcı ortalama puanları burada. Sayaçlar süslü değil: her tamamlanan işlemle artıyor." |
 | 2:00–2:40 | Demo hesapla **Alıcı (Zeynep)** girişi → panel turu | "Kategori, il, sıralama ve canlı arama; tazelik rozetleri, gerçek mesafeye göre sıralama. Demo hesapta işlem kapalı, o yüzden kendi hesabıma geçiyorum." |
 | 2:40–3:15 | Gerçek alıcı hesabıyla **Eşleştir** → miktarı düşür | "Tüm arzı almak zorunda değil; kalan miktar ilanda kalır. Ürün + nakliye, tasarruf ve formül aynı ekranda." |
-| 3:15–3:50 | **Alım-Satımı Onayla** → Sipariş Takibi → **Onay Bekliyor** → **Siparişi Onayla** | "Sipariş doğrudan yola çıkmıyor: önce alıcı onaylıyor. Yola çıkmadan önce iki taraf da iptal edebiliyor; iptaller ayrı sekmede duruyor. Onaydan sonra demo otomasyonu devreye giriyor: sipariş 20 saniye içinde kendiliğinden teslim ediliyor, sayaç kartın üstünde." |
+| 3:15–3:50 | **Alım-Satımı Onayla** → Sipariş Takibi → **Onay Bekliyor** → **Siparişi Onayla** | "Sipariş doğrudan yola çıkmıyor: önce alıcı onaylıyor. Yola çıkmadan önce iki taraf da iptal edebiliyor; iptaller ayrı sekmede duruyor. Onaydan sonra demo otomasyonu devreye giriyor: sipariş 20 saniye içinde kendiliğinden teslim ediliyor." |
 | 3:50–4:30 | Sipariş kartını izle (otomatik) | "Durum akışı dört adım: Eşleştirildi → Yükleniyor → Yolda → Teslim Edildi. Adımları normalde doğru taraf ilerletiyor; sunum için otomasyon açık, 16 saniyede teslim edildi. İsterseniz düğmelerle elle de ilerletilebilir." |
 | 4:30–5:10 | **Puan ve yorum** formu → gönder → yorum kartı | "Teslimat bitmeden puan verilemiyor: yorumlar doğrulanmış teslimattan geliyor. Yıldızı seçince etiket canlı yazıyor. Üretici her yoruma bir kez yanıt verebiliyor; yanıt yorumun altında girintili duruyor." |
 | 5:10–5:35 | **Herkese açık üretici profili** | "Bunu giriş yapmadan da açabilirsiniz: kapak, profil fotoğrafı, ortalama puan, yıldız dağılımı ve yorumlar. Alıcı, üreticiye güvenip güvenmeyeceğine buradan karar veriyor." |
@@ -80,7 +80,7 @@ Bu dosya, 6 dakikalık demo sunumu, muhtemel jüri soruları, **veri kaynakças�
     Tamamlanan işlemden %2–3 komisyon + taşıyıcıdan sefer başına küçük hizmet payı. Kayıt, arz yayınlama ve arama ücretsiz — platform yalnızca değer oluştuğunda kazanıyor.
 
 13. **"Siparişler kendiliğinden mi ilerliyor?"**
-    Sunum için açtığımız bir demo otomasyonu: alıcı onayından sonra 0–16 saniye arasında Yükleniyor, Yolda ve Teslim Edildi adımları kendiliğinden yazılır. Normalde her adımı ilgili taraf düğmeyle ilerletir (üretici yükler ve yola çıkarır, alıcı teslimi onaylar). Otomasyon yalnızca onaylanmış siparişte çalışır; iptal edilen siparişte durur ve kayıt geçmişinde "demo otomasyonu" notuyla görünür.
+    Sunum için açtığımız bir demo otomasyonu: alıcı onayından sonra 0–16 saniye arasında Yükleniyor, Yolda ve Teslim Edildi adımları kendiliğinden yazılır. Normalde her adımı ilgili taraf düğmeyle ilerletir (üretici yükler ve yola çıkarır, alıcı teslimi onaylar). Otomasyon yalnızca onaylanmış siparişte çalışır; iptal edilen siparişte durur. Kayıtta ayrıca "demo" notu görünmez, adımlar normal sipariş notlarıyla yazılır.
 
 14. **"Neden bu iller / bu ürünler?"**
     Marmara–Akdeniz hattı Türkiye'nin en yoğun taze sebze-meyve koridoru; 20 il ve 20 ürün demo verisi bu koridordan seçildi. Pilot için tek il + 5 ürün yeterli.
