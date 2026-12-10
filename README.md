@@ -22,6 +22,7 @@
 - **Ana sayfa güven şeridi** — üretici ortalama puanı, taşıyıcı ortalama puanı ve yayınlanmış değerlendirme sayısı tek bakışta.
 - **Demo otomasyonu (20 saniye)** — alıcı siparişi onayladıktan sonra sipariş kendiliğinden ilerler: hemen **Yükleniyor**, 8. saniyede **Yolda**, 16. saniyede **Teslim Edildi**. Böylece sunumda beklemeden değerlendirme adımı gösterilir. Kartta geri sayım görünür ("Demo: 19 sn içinde tamamlanır"); adımlar daha önce manuel düğmelerle de ilerletilebilir.
 - **Veri kaynakçası** — [KAYNAKCA.md](./KAYNAKCA.md): hangi sayı gerçek, hangisi demo, hangisi varsayım.
+- **Bilinen eksikler** — footer'daki bağlantı, prototipin sınırlarını beş maddede açıkça yazar: ödeme yok, bildirim yok, veri tek cihazda, tohum veri kurgu, otomasyon sunum kolaylığı. Jüri "eksikler neler?" diye sorduğunda cevap hazır.
 - **Sunum güvenliği** — footer'daki "Demo verilerini sıfırla" artık onay ister; yanlış tıkla demo verisi silinmez. Yazı tipleri (Fraunces, Manrope, Space Mono) woff2 olarak dosyaya gömüldü: internet olmadan da tasarım aynı kalır.
 
 ### Önceki sürümlerden gelenler
@@ -138,7 +139,7 @@ Her adımda butonu gören taraf (üretici ya da alıcı) durumu ilerletir; karş
 
 ## Etki Panosu ve Yol Haritası
 
-Ana sayfadaki **"Köprünün etkisi"** panosu, platformun yaşam boyu metriklerini (ton bazında güvenle yola çıkan ürün, aracıya ödenmeyen pay, eşleşme sayısı) animasyonlu sayaçlarla gösterir; her yeni eşleşme sayaçları canlı artırır. Pilot ayı hedefi (60 ton) için ilerleme çubuğu ve Kasım 2026 → 2028 arası yol haritası da aynı bantta yer alır. Hemen üstündeki **güven şeridi** üretici ve taşıyıcı ortalama puanlarını, yayınlanmış değerlendirme sayısını gösterir.
+Ana sayfadaki **"Köprünün etkisi"** panosu, platformun yaşam boyu metriklerini (ton bazında güvenle yola çıkan ürün, aracıya ödenmeyen pay, eşleşme sayısı) animasyonlu sayaçlarla gösterir; her yeni eşleşme sayaçları canlı artırır. Pilot hedefi (2027, 60 ton) için ilerleme çubuğu ve 2027 → 2029 arası yol haritası da aynı bantta yer alır. Hemen üstündeki **güven şeridi** üretici ve taşıyıcı ortalama puanlarını, yayınlanmış değerlendirme sayısını gösterir.
 
 ## Çalıştırma
 

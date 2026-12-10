@@ -930,6 +930,12 @@
   }
   .footer-inner button{background:none;border:none;color:var(--muted);text-decoration:underline;font-size:.78rem}
   .footer-inner button:hover{color:var(--copper)}
+  .footer-inner{align-items:flex-start}
+  .f-left{display:flex;flex-direction:column;gap:.35rem;max-width:640px;line-height:1.5}
+  .f-meta{opacity:.85}
+  .f-links{display:flex;gap:1rem;flex-wrap:wrap}
+  .lim-list{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.55rem;font-size:.9rem;line-height:1.55;color:#4a5640}
+  .lim-list b{color:var(--ink)}
 
   /* ---------- Gate (guarded view for guests) ---------- */
   .gate{max-width:520px;margin:4rem auto;text-align:center;padding:2.5rem 2rem}
@@ -1055,7 +1061,7 @@ const HAL_COMPARISON = [
 /* Yaşam boyu etkı göstergeleri: bu değerler demo tohum verisiyle başlar,
    her yeni eşleşmeyle canlı artar — "%53 israf" hedefinin somut karşılığı */
 const LIFETIME_BASE = { kg: 41800, tl: 1264000, orders: 37 };
-const WASTE_TARGET = { month:'Ekim 2026', ton: 60 };  // pilot ayı hedefi
+const WASTE_TARGET = { month:'2027', ton: 60 };  // pilot yılı hedefi
 
 const DEMO_ACCOUNTS = [
   { role:'Üretici', name:'Ahmet Yılmaz',   email:'ahmet@greenbridge.tr',  password:'123456', phone:'0532 111 22 33', province:'Antalya' },
@@ -1562,11 +1568,43 @@ function renderNav(){
     </div>`;
 }
 
+/* Bilinen eksikler: dürüst bir prototip notu. Jüri "eksikler neler?" diye sorarsa buradan gösterilir. */
+function openLimitations(){
+  _modalReturnFocus = document.activeElement;
+  $('#modal-root').innerHTML = `
+  <div class="overlay" onclick="if(event.target===this)closeReviewModal()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="lim-title">
+      <div class="modal-head">
+        <div><h3 id="lim-title">Bilinen eksikler</h3><div class="sub">Bu bir prototip; sakladığımız bir şey yok.</div></div>
+        <button class="x-btn" onclick="closeReviewModal()" aria-label="Kapat">×</button>
+      </div>
+      <div class="modal-body">
+        <ul class="lim-list">
+          <li><b>Ödeme yok.</b> Para hiç hareket etmiyor. Escrow dediğimiz model şimdilik ekranda anlatılıyor.</li>
+          <li><b>Bildirim yok.</b> SMS veya e-posta gitmiyor; bildirimler yalnızca uygulama içinde kalıyor.</li>
+          <li><b>Tek cihaz.</b> Veriler tarayıcının kendi deposunda; aynı hesapla başka cihazda açılmaz.</li>
+          <li><b>Kurgu veri.</b> İlanlar, kullanıcılar ve tohum yorumlar demo. Gerçek değerlendirme yalnızca teslim edilmiş siparişten geliyor.</li>
+          <li><b>Sunum kolaylığı.</b> Onaylanan sipariş 20 saniyede kendiliğinden ilerliyor; normalde her adımı ilgili taraf düğmeyle ilerletir.</li>
+        </ul>
+        <p class="cf-msg" style="margin-top:.9rem">Arka uç, kimlik doğrulama ve ödeme entegrasyonu sıradaki adım. Şu an her şey tek bir HTML dosyasında, kurulum olmadan çalışıyor.</p>
+      </div>
+      <div class="modal-foot"><button class="btn btn-primary" onclick="closeReviewModal()">Anladım</button></div>
+    </div>
+  </div>`;
+  focusModal();
+}
+
 function renderFooter(){
   $('#footer').innerHTML = `
     <div class="footer-inner">
-      <span><img class="footer-logo" src="${LOGO_DATA}" alt=""> <b>Yeşil Köprü</b> — aracısız tarım pazaryeri demosu. Veriler örnek; hepsi bu tarayıcıda tutuluyor.</span>
-      <button onclick="askResetDemo()">Demo verilerini sıfırla</button>
+      <div class="f-left">
+        <span><img class="footer-logo" src="${LOGO_DATA}" alt=""> <b>Yeşil Köprü</b> — aracısız tarım pazaryeri demosu.</span>
+        <span class="f-meta">Tek HTML dosyası, kurulum yok. Veriler bu tarayıcıda tutuluyor; başka cihazda görünmez.<br>Son güncelleme: Aralık 2026</span>
+      </div>
+      <div class="f-links">
+        <button onclick="openLimitations()">Bilinen eksikler</button>
+        <button onclick="askResetDemo()">Demo verilerini sıfırla</button>
+      </div>
     </div>`;
 }
 
@@ -1710,9 +1748,9 @@ function renderLanding(){
         </div>
       </div>
       <div class="ib-goal">
-        <div class="g-head"><span>Ekim 2026 pilot hedefi: <b class="mono">${WASTE_TARGET.ton} ton</b></span><span class="mono">%${targetPct}</span></div>
+        <div class="g-head"><span>Pilot hedefi (${WASTE_TARGET.month}): <b class="mono">${WASTE_TARGET.ton} ton</b></span><span class="mono">%${targetPct}</span></div>
         <div class="g-bar"><div class="g-fill" style="width:${targetPct}%"></div></div>
-        <div class="g-note">Yol haritası: <b>Kasım 2026</b> tek il pilotu (50 üretici, 10 taşıyıcı) · <b>2027 H1</b> 5 il + soğuk zincir entegrasyonu · <b>2027 H2</b> SMS ile arz girişi ve kooperatif bağlantıları · <b>2028</b> ulusal ağ ve ihracat pilotu.</div>
+        <div class="g-note">Yol haritası: <b>2027 H1</b> tek il pilotu (50 üretici, 10 taşıyıcı) · <b>2027 H2</b> 5 il + soğuk zincir entegrasyonu · <b>2028</b> SMS ile arz girişi ve kooperatif bağlantıları · <b>2029</b> ulusal ağ ve ihracat pilotu.</div>
       </div>
     </div>
 
@@ -4224,7 +4262,7 @@ document.addEventListener('keydown', e=>{
   if(e.key==='Escape'){
     if(state.matchingArzId) closeMatch();
     else if(_confirmFn) closeConfirm();
-    else if($('#modal-root').innerHTML) closeDemoPicker();
+    else if($('#modal-root').innerHTML) closeReviewModal();
     return;
   }
   if(e.key==='Tab'){

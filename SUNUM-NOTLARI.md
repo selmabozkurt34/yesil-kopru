@@ -15,6 +15,7 @@ Bu dosya, 6 dakikalık demo sunumu, muhtemel jüri soruları, **veri kaynakças�
 | **İki gerçek hesap** hazırlayın (bir üretici, bir alıcı) | Demo hesaplar **işlem yapamaz** — sadece gezinme içindir |
 | Üretici hesabına önceden **profil fotoğrafı ve kapak** yükleyin | Herkese açık profil turunda boş görünmesin |
 | İki farklı sekmede giriş yapın (üretici / alıcı) | Sipariş onayı ve durum ilerletme iki rolde aynı anda gösterilebilir |
+| Footer'daki **"Bilinen eksikler"** penceresini bir kez açıp okuyun | Jüri "eksikler neler?" diye sorarsa hazır ve dürüst bir liste var |
 | İnternet yedeği: `yesil-kopru.html` dosyasını masaüstünde açık tutun | Yazı tipleri de dahil her şey dosyaya gömülüdür; internet gerekmez |
 
 > **Kritik:** `ahmet@greenbridge.tr` / `zeynep@greenbridge.tr` hesapları vitrin içindir. Alım-satım, arz yayınlama, sipariş güncelleme ve puan verme bu hesaplarda engellidir. Sunum sırasında işlem gösterecekseniz **kendi açtığınız hesapları** kullanın.
@@ -171,4 +172,5 @@ Tam liste, bağlantılar ve uyarılar: [KAYNAKCA.md](./KAYNAKCA.md). Son kontrol
 - **Bir akış tıkanırsa:** footer → "Demo verilerini sıfırla" ile temiz duruma dönün, kaldığınız yerden devam edin.
 - **Süre kısalırsa:** 0:00–1:35 (problem + doğrulama) ve 3:50–5:35 (sipariş akışı + değerlendirme) bölümlerini gösterin; filtre turunu anlatıp geçin.
 - **Puan formu açılmazsa:** siparişin "Teslim Edildi" olduğundan emin olun; puan yalnızca teslim edilmiş siparişte açılır. Onaydan sonra 20 saniye bekleyin ya da sekmeye geri dönün — otomasyon sekmeye dönüşte hemen yakalar.
+- **Jüri eksik sorarsa:** footer → "Bilinen eksikler" → beş madde: ödeme yok, bildirim yok, veri tek cihazda, tohum veri kurgu, otomasyon sunum kolaylığı. Bu listeyi gösterip "bunları biliyoruz, sıradaki adım arka uç" demek en güvenli cevap.
 - **Otomasyon beklemeden ilerlesin:** sipariş kartındaki düğmelerle adımları elle de ilerletebilirsiniz; otomasyon kalan adımı yine tamamlar.
