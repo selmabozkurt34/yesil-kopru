@@ -930,12 +930,6 @@
   }
   .footer-inner button{background:none;border:none;color:var(--muted);text-decoration:underline;font-size:.78rem}
   .footer-inner button:hover{color:var(--copper)}
-  .footer-inner{align-items:flex-start}
-  .f-left{display:flex;flex-direction:column;gap:.35rem;max-width:640px;line-height:1.5}
-  .f-meta{opacity:.85}
-  .f-links{display:flex;gap:1rem;flex-wrap:wrap}
-  .lim-list{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.55rem;font-size:.9rem;line-height:1.55;color:#4a5640}
-  .lim-list b{color:var(--ink)}
 
   /* ---------- Gate (guarded view for guests) ---------- */
   .gate{max-width:520px;margin:4rem auto;text-align:center;padding:2.5rem 2rem}
@@ -1568,43 +1562,11 @@ function renderNav(){
     </div>`;
 }
 
-/* Bilinen eksikler: dürüst bir prototip notu. Jüri "eksikler neler?" diye sorarsa buradan gösterilir. */
-function openLimitations(){
-  _modalReturnFocus = document.activeElement;
-  $('#modal-root').innerHTML = `
-  <div class="overlay" onclick="if(event.target===this)closeReviewModal()">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="lim-title">
-      <div class="modal-head">
-        <div><h3 id="lim-title">Bilinen eksikler</h3><div class="sub">Bu bir prototip; sakladığımız bir şey yok.</div></div>
-        <button class="x-btn" onclick="closeReviewModal()" aria-label="Kapat">×</button>
-      </div>
-      <div class="modal-body">
-        <ul class="lim-list">
-          <li><b>Ödeme yok.</b> Para hiç hareket etmiyor. Escrow dediğimiz model şimdilik ekranda anlatılıyor.</li>
-          <li><b>Bildirim yok.</b> SMS veya e-posta gitmiyor; bildirimler yalnızca uygulama içinde kalıyor.</li>
-          <li><b>Tek cihaz.</b> Veriler tarayıcının kendi deposunda; aynı hesapla başka cihazda açılmaz.</li>
-          <li><b>Kurgu veri.</b> İlanlar, kullanıcılar ve tohum yorumlar demo. Gerçek değerlendirme yalnızca teslim edilmiş siparişten geliyor.</li>
-          <li><b>Sunum kolaylığı.</b> Onaylanan sipariş 20 saniyede kendiliğinden ilerliyor; normalde her adımı ilgili taraf düğmeyle ilerletir.</li>
-        </ul>
-        <p class="cf-msg" style="margin-top:.9rem">Arka uç, kimlik doğrulama ve ödeme entegrasyonu sıradaki adım. Şu an her şey tek bir HTML dosyasında, kurulum olmadan çalışıyor.</p>
-      </div>
-      <div class="modal-foot"><button class="btn btn-primary" onclick="closeReviewModal()">Anladım</button></div>
-    </div>
-  </div>`;
-  focusModal();
-}
-
 function renderFooter(){
   $('#footer').innerHTML = `
     <div class="footer-inner">
-      <div class="f-left">
-        <span><img class="footer-logo" src="${LOGO_DATA}" alt=""> <b>Yeşil Köprü</b> — aracısız tarım pazaryeri demosu.</span>
-        <span class="f-meta">Tek HTML dosyası, kurulum yok. Veriler bu tarayıcıda tutuluyor; başka cihazda görünmez.<br>Son güncelleme: Aralık 2026</span>
-      </div>
-      <div class="f-links">
-        <button onclick="openLimitations()">Bilinen eksikler</button>
-        <button onclick="askResetDemo()">Demo verilerini sıfırla</button>
-      </div>
+      <span><img class="footer-logo" src="${LOGO_DATA}" alt=""> <b>Yeşil Köprü</b> — aracısız tarım pazaryeri demosu. Veriler örnek; hepsi bu tarayıcıda tutuluyor.</span>
+      <button onclick="askResetDemo()">Demo verilerini sıfırla</button>
     </div>`;
 }
 
