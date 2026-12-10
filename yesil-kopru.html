@@ -1538,7 +1538,7 @@ function renderLanding(){
           <div class="stat-pill"><div class="num">%53</div><div class="lbl">satılmadan çöpe giden ürün</div></div>
           <div class="stat-pill"><div class="num">0</div><div class="lbl">aracı</div></div>
         </div>
-        <p class="src-note">Rakamlar: proje araştırma raporu, 2026. Hal fiyatları için aşağıdaki tabloya bakın.</p>
+        <p class="src-note">Rakamlar: TZOB 2026 üretici–market fiyat farkı bültenleri ve TİSVA israf raporları. Hal fiyatları için aşağıdaki tabloya bakın.</p>
       </div>
       <div class="illus-wrap">
         ${bridgeIllustration()}
@@ -1596,14 +1596,14 @@ function renderLanding(){
             }).join('')}
           </tbody>
         </table>
-        <div class="cmp-note">Hal fiyatları: Çanakkale, Çorum, Denizli, Eskişehir belediye hal bültenleri ve Elmalı Toptancı Halı, Eylül 2026 (ürün ve tipe göre değişkenlik gösterir, ortalamalar alınmıştır). Yeşil Köprü fiyatları demo verisindeki üretici arzlarıdır; nakliye, 1 tonluk örnek yük için lojistik ağındaki birim ücretlerle hesaplanmıştır.</div>
+        <div class="cmp-note">Hal fiyatları: Çanakkale, Çorum, Denizli, Eskişehir belediye hal bültenleri ve Elmalı Toptancı Halı, Eylül 2026 (ürün ve tipe göre değişkenlik gösterir; tek bir günün değeri değil, yuvarlanmış ortalamadır). Yeşil Köprü fiyatları demo verisindeki üretici arzlarıdır; nakliye, 1 tonluk örnek yük için lojistik ağındaki birim ücretlerle hesaplanmıştır.</div>
       </div>
     </div>
 
     <div class="how" id="yontem">
       <h2>Tasarrufu nasıl hesaplıyoruz?</h2>
       <div class="card method-card">
-        <div class="m-row"><span class="m-n">1</span><div><b>Geleneksel zincirin maliyeti:</b> Ürün hal polisinde el değiştirdikçe toptancı, komisyoncu ve perakende katkısı eklenir. Raporumuz bu katkının <b>%300–600</b> bantında olduğunu gösteriyor; hesaplarımızda bandın orta değeri olan <b class="mono">+350%</b> (yani ×4,5) esas alınır: <span class="mono">Geleneksel fiyat = ürün bedeli × 4,5</span></div></div>
+        <div class="m-row"><span class="m-n">1</span><div><b>Geleneksel zincirin maliyeti:</b> Ürün hal polisinde el değiştirdikçe toptancı, komisyoncu ve perakende katkısı eklenir. TZOB'un 2026 aylık üretici–market fiyat farkı bültenleri bu katkının <b>%300–600</b> bantında olduğunu gösteriyor; hesaplarımızda bandın orta değeri olan <b class="mono">+350%</b> (yani ×4,5) esas alınır: <span class="mono">Geleneksel fiyat = ürün bedeli × 4,5</span></div></div>
         <div class="m-row"><span class="m-n">2</span><div><b>Yeşil Köprü maliyeti:</b> <span class="mono">Ürün bedeli + nakliye</span>. Nakliye, lojistik ağındaki taşıyıcının birim ücreti × yük tonajıdır; arada komisyoncu katkısı yoktur.</div></div>
         <div class="m-row"><span class="m-n">3</span><div><b>Tasarruf:</b> <span class="mono">Tasarruf = (ürün bedeli × 4,5) − (ürün bedeli + nakliye)</span>. Eşleştirme modalında her işlem için bu formül canlı hesaplanır; ortalama sonuç <b>≈ %70–80 daha düşük toplam maliyet</b> eder.</div></div>
         <div class="m-row"><span class="m-n">4</span><div><b>Varsayım ve sınırlar:</b> +350% muhafazakar bir orta bandır; bazı ürün/sezonlarda katkı daha yüksek olduğu için gösterilen tasarruf <u>alt sınır</u> niteliğindedir. Nakliye, tek araçlık partiler halinde fiyatlanır: yük tonajı yukarı yuvarlanır (ör. 2,5 ton → 3 ton) ve taşıyıcının TL/ton birim ücretiyle çarpılır; 25 tondan büyük yükler için eşleştirme, kapasitesi yeterli bir taşıyıcı bulunana dek onaylanmaz. Rakamlar demo düzeyinde tahmindir; canlı bir platformda TÜİK ve hal bültenlerinden canlı veriyle beslenir.</div></div>

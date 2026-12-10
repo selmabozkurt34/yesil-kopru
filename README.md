@@ -64,7 +64,23 @@ Geleneksel zincirde tarladan markete uzanan yolda ürün el değiştirdikçe kat
 - **Gerçek fiyat karşılaştırması:** Ana sayfada, Eylül 2026 toptancı hal bültenlerinden derlenen gerçek fiyatlar (Çanakkale, Çorum, Denizli, Eskişehir belediye bültenleri + Elmalı Toptancı Halı) ile platformdaki üretici arzları yan yana gösterilir. Örnek: domates hal fiyatı ₺30/kg iken platformda ürün + nakliye ₺19,17/kg — **%36 daha düşük**.
 - **Şeffaf tasarruf matematiği:** "Tasarruf hesabı nasıl yapılır?" bölümü formülü adım adım açıklar: `Geleneksel fiyat = ürün bedeli × 4,5` (+%350 aracı katkısı, rapordaki %300–600 bandının orta değeri). +350'nin muhafazakâr bir varsayım olduğu ve gösterilen tasarrufun alt sınır niteliği taşıdığı açıkça belirtilir.
 - **Nakliye modeli:** Nakliye, tek araçlık parti mantığıyla hesaplanır: yük tonajı yukarı yuvarlanır (ör. 2,5 ton → 3 ton) ve taşıyıcının TL/ton birim ücretiyle çarpılır.
-- **Kaynak gösterimi:** %300–600 ve %53 istatistikleri kaynak notuyla verilir.
+- **Kaynak gösterimi:** %300–600 ve %53 istatistikleri kaynak notuyla verilir; tüm kaynaklar tek dosyada toplandı: [KAYNAKCA.md](./KAYNAKCA.md).
+
+## Kaynakça ve Veri Ayrımı
+
+Hangi sayının gerçek, hangisinin demo olduğu [KAYNAKCA.md](./KAYNAKCA.md) dosyasında tek tek listelenir. Özet:
+
+| Veri | Durum | Kaynak |
+|---|---|---|
+| Aracı katkısı **%300–600** | Gerçek | TZOB aylık üretici–market fiyat farkı bültenleri (Aralık 2025 – Kasım 2026) |
+| Ürünün **%53'ü** sofraya ulaşmadan kayboluyor | Gerçek | TİSVA israf raporları; Hollanda Tarım Bakanlığı ağı derlemesi (2026) |
+| Hal fiyatları (domates 30, elma 55, patates 28, portakal 45, salatalık 17, biber 65 TL/kg) | Gerçek bültenlerden derlenmiş **yuvarlanmış ortalama** | Eylül 2026 belediye hal bültenleri + Elmalı Toptancı Halı |
+| Platform fiyatları, nakliye tarifeleri | Demo | Örnek üretici ilanları ve taşıyıcı tarifeleri |
+| Kullanıcılar, siparişler, puanlar, yorumlar | Demo | Tohum verisi (kurgu) |
+| İl koordinatları ve mesafe | Gerçek | 20 il koordinatı + haversine formülü |
+| Tasarruf formülü **×4,5** | Varsayım | Gerçek bandın muhafazakâr orta değeri |
+
+> Hal fiyatları tek bir günün tek bir halinin fiyatı değildir; ürün ve tipe göre değişir. Sunumdan önce ilgili belediyenin kendi bülteninden bir kez doğrulanması önerilir.
 - **Etki bandı:** Ana sayfada demo oturumunda doğrudan satışla kurtarılan ürün (kg), önlenen tasarruf kaybı (TL) ve tamamlanan eşleştirme sayısı canlı gösterilir.
 - **İş modeli:** %2–3 işlem komisyonu + taşıyıcı hizmet payı; SMS/telefonla arz girişi ve kooperatif iş birliğiyle çiftçi benimseme planı; teslim onayına kadar escrow tipi ödeme koruması.
 - **Kalıcılık:** Demo verileri `localStorage`'da tutulur — sayfa yenilense bile arzlar, siparişler ve oturum korunur; footer'daki "Demo verilerini sıfırla" bağlantısı her şeyi başa döndürür. Tohum verisi v2'dir: hasat tarihleri dinamik üretildiği için demo hiçbir zaman "bayat" görünmez.
@@ -128,6 +144,7 @@ Canlı demo GitHub Pages ile `main` dalından yayınlanır. `index.html` yalnız
 | `index.html` | GitHub Pages kök adresini uygulamaya yönlendirir |
 | `logo.webp` | README'de kullanılan logo |
 | `SUNUM-NOTLARI.md` | 6 dakikalık demo senaryosu, jüri soru-cevabı, geçiş planı |
+| `KAYNAKCA.md` | Veri kaynakçası: hangi sayı gerçek, hangisi demo, hangisi varsayım |
 | `README.md` | Proje dokümanı |
 
 Önerilen demo akışı: **"Demo hesabıyla dene"** ile **Alıcı (Zeynep)** seçip paneli gezin → kategori filtresi ve sıralama seçeneklerini gösterin → işlem aşamasına geçerken **gerçek bir hesapla** devam edin (hızlıca kayıt olun ya da önceden açtığınız üretici + alıcı hesaplarını kullanın) → bir arzda **Eşleştir** deyin → miktarı kısmi alım için düşürüp kalan miktarın arzda kalacağını gösterin → maliyet dökümü ve tasarrufu inceleyin → **Alım-Satımı Onayla** → **Siparişi Takip Et** deyip durum akışını açın → üretici hesabıyla siparişi yola çıkarın, alıcı hesabıyla **Teslim Aldım** ile tamamlayın. (Demo hesaplar işlem yapmaz; Eşleştir–Onay adımları kendi hesabınızı ister.)
