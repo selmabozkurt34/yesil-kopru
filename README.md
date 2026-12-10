@@ -20,8 +20,9 @@
 - **Profil fotoğrafı ve kapak yükleme** — Profilim düzenleme ekranında dosya seçilir, önizlenir, × ile kaldırılır. Fotoğraf 320 px kareye, kapak 1200×375'e kırpılıp JPEG (%82) olarak saklanır; üst sınır **5 MB**. Kapak, üretici profilinde hafif degradeyle banner olur. Kaydedilmemiş fotoğraf/kapak değişikliği de "Değişiklikleri kaydet?" uyarısını tetikler.
 - **Bildirimler ve panel filtreleri** — panelde okunmamış bildirim sayacı; sipariş ve ilan listelerinde hızlı filtreler; "sıra sizde" yönlendirmesi hangi adımın kimde olduğunu söyler.
 - **Ana sayfa güven şeridi** — üretici ortalama puanı, taşıyıcı ortalama puanı ve yayınlanmış değerlendirme sayısı tek bakışta.
-- **Demo otomasyonu (30 saniye)** — alıcı siparişi onayladıktan sonra sipariş kendiliğinden ilerler: hemen **Yükleniyor**, 12. saniyede **Yolda**, 25. saniyede **Teslim Edildi**. Böylece sunumda beklemeden değerlendirme adımı gösterilir. Kartta geri sayım görünür ("Demo: 29 sn içinde tamamlanır"); adımlar daha önce manuel düğmelerle de ilerletilebilir.
+- **Demo otomasyonu (20 saniye)** — alıcı siparişi onayladıktan sonra sipariş kendiliğinden ilerler: hemen **Yükleniyor**, 8. saniyede **Yolda**, 16. saniyede **Teslim Edildi**. Böylece sunumda beklemeden değerlendirme adımı gösterilir. Kartta geri sayım görünür ("Demo: 19 sn içinde tamamlanır"); adımlar daha önce manuel düğmelerle de ilerletilebilir.
 - **Veri kaynakçası** — [KAYNAKCA.md](./KAYNAKCA.md): hangi sayı gerçek, hangisi demo, hangisi varsayım.
+- **Sunum güvenliği** — footer'daki "Demo verilerini sıfırla" artık onay ister; yanlış tıkla demo verisi silinmez. Yazı tipleri (Fraunces, Manrope, Space Mono) woff2 olarak dosyaya gömüldü: internet olmadan da tasarım aynı kalır.
 
 ### Önceki sürümlerden gelenler
 
@@ -103,7 +104,7 @@ Hangi sayının gerçek, hangisinin demo olduğu [KAYNAKCA.md](./KAYNAKCA.md) do
 - **Alıcı Paneli** — kategori ve ürün select'leri, il filtresi ve **serbest metin arama** kutusu (ürün veya üretici adı); sonuçların **haversine formülü** ile alıcının konumuna olan gerçek coğrafi mesafesine göre yakından uzağa sıralanması. **Sıralama mesafe / tazelik / fiyat olarak değiştirilebilir.** Boş sonuçta tek tıkla "Filtreleri temizle".
 - **Tazelik motoru** — hasat tarihinden otomatik hesaplanan rozetler: dayanıklı ürünlerde *Güncel hasat → Depolanabilir → Uzun süreli*, bozulabilir ürünlerde *Çok taze → Taze → Orta → Tazeliği azalıyor*; kartlarda "X gün önce hasat" detayı.
 - **Eşleştirme akışı** — üretici + önerilen taşıyıcı + alıcı bilgisinin yan yana gösterildiği özet ekranı; **kısmi miktar alımı**; ürün bedeli + nakliye = toplam dökümü; aracılı zincire kıyasla tahmini tasarruf (+%350 varsayımıyla). Onaylamayla arz ya tamamen satılır ya kalan miktar güncellenir; sipariş numarası üretilir ve "İşlem Başarılı!" ekranı gösterilir.
-- **Sipariş Takibi** — **Eşleştirildi → Yükleniyor → Yolda → Teslim Edildi** ilerleme çubuğu, olay geçmişi, maliyet ve tasarruf özeti. Durumu üretici/alıcı birlikte ilerletir; "sıra sizde" hangi adımın kimde olduğunu söyler. Demo kolaylığı: alıcı onayından sonra sipariş 30 saniye içinde kendiliğinden tamamlanır, böylece değerlendirme adımı beklemeden açılır. "Aktif Siparişler / Tamamlananlar" sekmeleri ve panellerdeki tıklanabilir sipariş satırları takibi tek tıkla açar.
+- **Sipariş Takibi** — **Eşleştirildi → Yükleniyor → Yolda → Teslim Edildi** ilerleme çubuğu, olay geçmişi, maliyet ve tasarruf özeti. Durumu üretici/alıcı birlikte ilerletir; "sıra sizde" hangi adımın kimde olduğunu söyler. Demo kolaylığı: alıcı onayından sonra sipariş 20 saniye içinde kendiliğinden tamamlanır, böylece değerlendirme adımı beklemeden açılır. "Aktif Siparişler / Tamamlananlar" sekmeleri ve panellerdeki tıklanabilir sipariş satırları takibi tek tıkla açar.
 - **Değerlendirme sistemi** — teslim edilen siparişte alıcı üreticiyi puanlar; teslimattan sonra alıcı ve üretici taşıyıcıyı puanlar. 1–5 yıldız + yorum; üretici yoruma bir kez yanıt verir. Herkese açık üretici profilinde ortalama puan, 5→1 yıldız dağılımı, yorumlar ve yanıtlar birlikte görünür. Profilim'deki "Puanım" kartı aynı özeti kullanır.
 - **Herkese açık üretici profili** — giriş gerekmez. Kapak görseli (yoksa renk), profil fotoğrafı (yoksa baş harf), kısa bilgi, ortalama puan, yorumlar ve aktif ilanlar.
 - **Bildirimler** — panelde okunmamış bildirim sayacı; yeni yorum, yanıt ve sipariş adımları burada toplanır.
@@ -170,7 +171,7 @@ Canlı demo GitHub Pages ile `main` dalından yayınlanır. `index.html` yalnız
 - **Haversine mesafesi**: il koordinatları üzerinden gerçek kuş uçuşu mesafesi hesaplanır; taşıyıcı önerisi de aynı koordinat tabanını kullanır.
 - **Puan hesabı**: ortalama ve yıldız dağılımı tek yardımcıyla (`ratingSummary`) hesaplanır; form ve özet aynı sayıyı gösterir. Demo hesaplar puan veremez.
 - **Demo düzeyi giriş**: şifreler düz metin tutulur; gerçek ödeme, e-posta/SMS bildirimi ve production seviyesinde güvenlik bu aşamanın kapsamı dışındadır.
-- **Görsel kimlik**: resmî logo (navbar, giriş ekranı ve favicon'a base64 gömülü — tek dosya yapısı korunur); köprü metaforu; Fraunces (başlık), Manrope (gövde), Space Mono (sayısal veri) fontları.
+- **Görsel kimlik**: resmî logo (navbar, giriş ekranı ve favicon'a base64 gömülü — tek dosya yapısı korunur); köprü metaforu; Fraunces (başlık), Manrope (gövde), Space Mono (sayısal veri) fontları. Üç font ailesi de woff2 olarak `@font-face` ile dosyaya gömülüdür (latin + latin-ext alt kümeleri); Google Fonts bağlantısı yoktur, internet gerekmez.
 
 ---
 
